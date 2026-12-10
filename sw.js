@@ -1,5 +1,5 @@
 /* ShopBook service worker — offline cache for the app shell */
-const CACHE = 'shopbook-v2';
+const CACHE = 'shopbook-v3';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (e) => {

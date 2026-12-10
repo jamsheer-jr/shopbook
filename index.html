@@ -96,6 +96,41 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 4px;b
 @keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
 @keyframes fabIn{from{opacity:0;transform:scale(.4) rotate(-30deg)}to{opacity:1;transform:none}}
 @keyframes shimmer{0%{left:-80%}55%,100%{left:130%}}
+/* auth / onboarding */
+.authwrap{padding:20px 4px 10px}
+.logo{width:84px;height:84px;margin:10px auto 10px;border-radius:24px;background:radial-gradient(120px 80px at 80% -10px,rgba(245,158,11,.5),transparent 60%),linear-gradient(135deg,var(--navy),var(--navy2));display:flex;align-items:center;justify-content:center;font-size:44px;box-shadow:0 14px 30px rgba(11,30,75,.3);animation:pop .5s both}
+.tagline{text-align:center;color:var(--mut);font-size:15px;margin:0 8px 20px;line-height:1.5}
+.feat{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:8px;font-size:14px;font-weight:600;box-shadow:var(--shadow);animation:fadeUp .5s both}
+.feat .fi{font-size:20px}
+.pw-wrap{position:relative}.pw-wrap button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:18px;cursor:pointer;padding:8px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:15px;cursor:pointer;box-shadow:var(--shadow);transition:transform .12s}
+.gbtn:active{transform:scale(.98)}
+.gbtn .g{font-weight:800;font-size:19px;background:linear-gradient(90deg,#4285f4,#ea4335,#fbbc05,#34a853);-webkit-background-clip:text;background-clip:text;color:transparent}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:16px 0}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.linkbtn{background:none;border:0;color:var(--green-d);font-weight:700;cursor:pointer;font-size:14px;padding:6px}
+.demobanner{background:linear-gradient(135deg,#92400e,#b45309);color:#fff;padding:10px 14px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.demobanner button{background:#fff;color:#92400e;border:0;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer;font-size:13px}
+.robanner{background:linear-gradient(135deg,#7f1d1d,#991b1b);color:#fff;padding:10px 14px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.robanner button{background:#fff;color:#991b1b;border:0;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer;font-size:13px}
+.trialchip{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(245,158,11,.25);color:#fde68a;border:1px solid rgba(245,158,11,.5)}
+.trialchip.low{background:rgba(220,38,38,.3);color:#fecaca;border-color:rgba(220,38,38,.6)}
+.trialchip.pro{background:rgba(34,197,94,.25);color:#bbf7d0;border-color:rgba(34,197,94,.5)}
+.plan{border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;background:#fff;box-shadow:var(--shadow)}
+.plan.best{border-color:var(--gold);background:linear-gradient(180deg,#fffbeb,#fff)}
+.plan .price{font-size:30px;font-weight:800;color:var(--navy)}
+.pinpad{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center;margin:18px 0}
+.pinkey{width:72px;height:72px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:24px;font-weight:800;color:var(--navy);cursor:pointer;box-shadow:var(--shadow);transition:transform .1s}
+.pinkey:active{transform:scale(.93);background:var(--green-l)}
+.pindots{display:flex;gap:14px;justify-content:center;margin:16px 0}
+.pindot{width:16px;height:16px;border-radius:50%;border:2px solid var(--navy2)}
+.pindot.on{background:var(--green);border-color:var(--green)}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.shake{animation:shake .3s both}
+.lockcard{text-align:center;padding:22px 14px}
+.checkrow{display:flex;gap:10px;align-items:flex-start;background:var(--green-xl);border:1px solid var(--green-l);border-radius:14px;padding:12px;margin-top:14px;font-size:14px}
+.checkrow input{width:auto;margin-top:2px}
+.codebox{background:var(--gold-l);border:1.5px dashed var(--gold);border-radius:14px;padding:14px;text-align:center;font-size:15px;margin:12px 0}
+.codebox b{font-size:26px;letter-spacing:4px;color:var(--navy)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body{background:#fff}#app{box-shadow:none;max-width:none;background:#fff}header.top,nav.bottom,.noprint,.fab,.toast,.modal-bg{display:none!important}main{padding:0}.bill{box-shadow:none;border:1.5px solid #ccc}.card,.stat{box-shadow:none;animation:none}}
 </style>
@@ -190,7 +225,7 @@ const Store = {
   KEY: 'shopbook_v1',
   state: null,
   blank() {
-    return { version: 1, shop: null, repairs: [], khata: [], cashbook: [], staff: [], meta: { seeded: false, shop_id: uid(), updated_at: nowISO() } };
+    return { version: 1, shop: null, shops: {}, repairs: [], khata: [], cashbook: [], staff: [], meta: { seeded: false, shop_id: uid(), updated_at: nowISO() } };
   },
   /* Multi-tenant: one active shop locally in Batch 1, but every
      record already carries shop_id so Batch 2 can map records
@@ -203,7 +238,9 @@ const Store = {
     } catch (e) { this.state = this.blank(); }
     if (!this.state.meta) this.state.meta = { seeded: false };
     if (!this.state.meta.shop_id) this.state.meta.shop_id = (this.state.shop && this.state.shop.id) || uid();
-    if (!this.state.meta.seeded) { this.seed(); this.state.meta.seeded = true; this.save(); }
+    if (!this.state.shops) this.state.shops = {};
+    if (this.state.shop && this.state.shop.id) this.state.shops[this.state.shop.id] = this.state.shop;
+    this.state.meta.seeded = true; /* demo data is seeded only when Demo mode is entered */
     return this.state;
   },
   save() {
@@ -230,6 +267,41 @@ const Store = {
     const id = (this.state.shop && this.state.shop.id) || this.state.meta.shop_id || uid();
     this.state.meta.shop_id = id;
     this.state.shop = Object.assign({}, this.state.shop || {}, shop, { id, updated_at: nowISO() });
+    this.state.shops = this.state.shops || {};
+    this.state.shops[id] = this.state.shop;
+    this.save();
+  },
+  /* Multi-tenant: shop profiles live in state.shops; the active
+     shop's records are the only ones the UI ever sees (all()
+     filters by shop_id). Maps to Firestore shops/{shopId}/... */
+  createShop(profile) {
+    const id = uid();
+    this.state.shops = this.state.shops || {};
+    this.state.shops[id] = Object.assign({ name: '', place: '', phone: '', upi: '', review: '', insta: '' }, profile || {}, { id, plan: 'trial', trial_started_at: nowISO(), created_at: nowISO(), updated_at: nowISO() });
+    this.activateShop(id);
+    return id;
+  },
+  activateShop(id) {
+    if (!id || !this.state.shops || !this.state.shops[id]) return false;
+    this.state.shop = this.state.shops[id];
+    this.state.meta.shop_id = id;
+    this.save();
+    return true;
+  },
+  /* Pre-auth (Batch 1) shop data on this device that no account
+     owns yet — offered for attachment at sign-up so nothing is lost. */
+  legacyShop() {
+    const s = this.state.shop;
+    if (!s || !s.id || s.id === 'demo') return null;
+    if (typeof Auth !== 'undefined' && Auth.data && Auth.data.users.some((u) => (u.memberships || []).some((m) => m.shop_id === s.id))) return null;
+    return s;
+  },
+  seedDemo() {
+    this.state.shops = this.state.shops || {};
+    if (!this.state.shops['demo']) {
+      this.state.shops['demo'] = { id: 'demo', name: 'Demo Mobile Shop', place: 'Demo Town', phone: '9876543210', upi: 'demo@okbank', review: '', insta: '', plan: 'trial', trial_started_at: nowISO(), created_at: nowISO(), updated_at: nowISO() };
+      this.seed('demo');
+    }
     this.save();
   },
   exportJSON() { return JSON.stringify(this.state, null, 2); },
@@ -240,20 +312,158 @@ const Store = {
     this.state.meta = Object.assign({ seeded: true }, this.state.meta || {});
     if (this.state.shop && this.state.shop.id) this.state.meta.shop_id = this.state.shop.id;
     if (!this.state.meta.shop_id) this.state.meta.shop_id = uid();
+    this.state.shops = this.state.shops || {};
+    if (this.state.shop && this.state.shop.id) this.state.shops[this.state.shop.id] = this.state.shop;
     this.save();
   },
-  seed() {
-    const mk = (o) => Object.assign({ id: uid(), shop_id: this.state.meta.shop_id, created_at: nowISO(), updated_at: nowISO(), deleted: false, demo: true, payments: [], condition: [], lock_type: 'none', lock_value: '', photo: '', imei: '', warranty: 'No Warranty', technician: '', ready_at: null, delivered_at: null }, o);
+  seed(shopId) {
+    const mk = (o) => Object.assign({ id: uid(), shop_id: shopId || this.state.meta.shop_id, created_at: nowISO(), updated_at: nowISO(), deleted: false, demo: true, payments: [], condition: [], lock_type: 'none', lock_value: '', photo: '', imei: '', warranty: 'No Warranty', technician: '', ready_at: null, delivered_at: null }, o);
     const d1 = new Date(Date.now() - 2 * 864e5).toISOString();
-    this.state.repairs = [
+    this.state.repairs = (this.state.repairs || []).concat([
       mk({ entry_date: todayStr(), customer: 'Demo Customer', mobile: '9876543210', brand: 'Samsung', model: 'Galaxy A14', issue: 'Broken display', total: 3500, advance: 500, status: 'inrepair', warranty: '1 month', created_at: d1, payments: [{ id: uid(), amount: 500, date: todayStr(), note: 'Advance', created_at: d1 }] }),
       mk({ entry_date: todayStr(), customer: 'Demo Ravi', mobile: '9123456780', brand: 'Redmi', model: 'Note 12', issue: 'Not charging', total: 1200, advance: 0, status: 'ready', ready_at: nowISO(), warranty: '15 days', payments: [] }),
       mk({ entry_date: todayStr(), customer: 'Demo Anas', mobile: '9988776655', brand: 'Vivo', model: 'Y22', issue: 'Battery replacement', total: 1800, advance: 1800, status: 'delivered', ready_at: nowISO(), delivered_at: nowISO(), warranty: '3 months', payments: [{ id: uid(), amount: 1800, date: todayStr(), note: 'Full payment', created_at: nowISO() }] })
-    ];
+    ]);
     this.state.repairs.forEach((r) => (r.payments || []).forEach((p) => { p.shop_id = r.shop_id; }));
   }
 };
 Store.load();
+
+/* ---------- Auth (local accounts now; Firebase Auth replaces
+   this module in the cloud-sync step without UI changes).
+   Passwords are stored only as salted SHA-256 hashes. ---------- */
+const Auth = {
+  KEY: 'shopbook_auth_v1',
+  data: null,
+  session: null,
+  load() {
+    try { this.data = JSON.parse(localStorage.getItem(this.KEY)); } catch (e) { this.data = null; }
+    if (!this.data || !Array.isArray(this.data.users)) this.data = { users: [], resets: {}, session: null };
+    if (!this.data.resets) this.data.resets = {};
+    this.session = this.data.session || null;
+    return this;
+  },
+  save() {
+    this.data.session = this.session;
+    try { localStorage.setItem(this.KEY, JSON.stringify(this.data)); } catch (e) {}
+  },
+  salt() { return uid().replace(/-/g, '').slice(0, 16); },
+  async hash(pw, salt) {
+    const s = salt + ':' + pw;
+    try {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+      return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    } catch (e) { /* fallback for non-secure contexts */
+      let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+      for (let i = 0; i < s.length; i++) { h1 = Math.imul(h1 ^ s.charCodeAt(i), 0x01000193) >>> 0; h2 = Math.imul(h2 ^ s.charCodeAt(i), 0x85ebca6b) >>> 0; }
+      return 'fb' + h1.toString(16) + h2.toString(16);
+    }
+  },
+  findByEmail(email) { return this.data.users.find((u) => u.email === String(email || '').trim().toLowerCase()) || null; },
+  currentUser() { if (!this.session || this.session.demo) return null; return this.data.users.find((u) => u.id === this.session.user_id) || null; },
+  isDemo() { return !!(this.session && this.session.demo); },
+  async signUp(o) {
+    const email = String(o.email || '').trim().toLowerCase();
+    if (!String(o.name || '').trim()) throw new Error('Your name is required.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Enter a valid email address.');
+    if (!o.password || o.password.length < 6) throw new Error('Password must be at least 6 characters.');
+    if (this.findByEmail(email)) throw new Error('An account with this email already exists. Please log in.');
+    const salt = this.salt();
+    const user = { id: uid(), name: o.name.trim(), email, salt, hash: await this.hash(o.password, salt), memberships: [], created_at: nowISO() };
+    let shopId;
+    const legacy = Store.legacyShop();
+    if (o.attachExisting && legacy) {
+      shopId = legacy.id;
+      Store.activateShop(shopId);
+      Store.setShop({ name: (o.shopName || '').trim() || legacy.name, place: (o.place || '').trim() || legacy.place || '', phone: (o.phone || '').replace(/\D/g, '').slice(-10) || legacy.phone || '', trial_started_at: legacy.trial_started_at || nowISO(), plan: legacy.plan || 'trial' });
+    } else {
+      shopId = Store.createShop({ name: (o.shopName || '').trim() || (o.name.trim() + "'s Shop"), place: (o.place || '').trim(), phone: (o.phone || '').replace(/\D/g, '').slice(-10) });
+    }
+    user.memberships.push({ shop_id: shopId, role: 'owner' });
+    this.data.users.push(user);
+    this.session = { user_id: user.id, shop_id: shopId, demo: false, at: nowISO() };
+    this.save();
+    Store.activateShop(shopId);
+    return user;
+  },
+  async signIn(email, password) {
+    const u = this.findByEmail(email);
+    if (!u) throw new Error('No account found for this email. Create an account first.');
+    if (await this.hash(String(password || ''), u.salt) !== u.hash) throw new Error('Wrong password. Please try again.');
+    const shopId = (u.memberships[0] || {}).shop_id;
+    this.session = { user_id: u.id, shop_id: shopId, demo: false, at: nowISO() };
+    this.save();
+    if (shopId) Store.activateShop(shopId);
+    return u;
+  },
+  signOut() { this.session = null; this.save(); },
+  async requestReset(email) {
+    const u = this.findByEmail(email);
+    if (!u) throw new Error('No account found for this email.');
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    const salt = this.salt();
+    this.data.resets[u.email] = { salt, hash: await this.hash(code, salt), exp: Date.now() + 15 * 60000 };
+    this.save();
+    return code;
+  },
+  async resetPassword(email, code, newPw) {
+    const e = String(email || '').trim().toLowerCase();
+    const r = this.data.resets[e];
+    if (!r || Date.now() > r.exp) throw new Error('Reset code expired. Request a new one.');
+    if (await this.hash(String(code || '').trim(), r.salt) !== r.hash) throw new Error('Wrong reset code.');
+    if (!newPw || newPw.length < 6) throw new Error('Password must be at least 6 characters.');
+    const u = this.findByEmail(e);
+    u.salt = this.salt();
+    u.hash = await this.hash(newPw, u.salt);
+    delete this.data.resets[e];
+    this.save();
+  },
+  signInGoogle() {
+    if (!window.FIREBASE_CONFIG) { toast('Google sign-in connects with cloud sync — coming in the next step', 'info'); return false; }
+    return false; /* Firebase popup wired in the cloud-sync step */
+  },
+  enterDemo() {
+    Store.seedDemo();
+    this.session = { demo: true, shop_id: 'demo', at: nowISO() };
+    this.save();
+    Store.activateShop('demo');
+  },
+  exitDemo() { this.session = null; this.save(); }
+};
+Auth.load();
+if (Auth.session && Auth.session.shop_id) Store.activateShop(Auth.session.shop_id);
+
+/* ---------- trial / plan ---------- */
+const TRIAL_DAYS = 14;
+function trialInfo() {
+  if (Auth.isDemo()) return { demo: true };
+  const s = Store.state.shop || {};
+  if (s.plan === 'pro') return { pro: true };
+  const start = s.trial_started_at ? new Date(s.trial_started_at).getTime() : Date.now();
+  const left = Math.ceil((start + TRIAL_DAYS * 864e5 - Date.now()) / 864e5);
+  return { left, expired: left <= 0 };
+}
+function canWrite() { const t = trialInfo(); return !t.expired; }
+function guardWrite() {
+  if (canWrite()) return true;
+  toast('Free trial ended — upgrade to continue', 'err');
+  UI.readonly = false;
+  render();
+  return false;
+}
+
+/* ---------- owner lock / staff mode ---------- */
+function lockEnabled() { const s = Store.state.shop || {}; return !!(s.lock && s.lock.enabled); }
+function sensitiveVisible() { return !UI.staffMode && !(lockEnabled() && !UI.unlocked); }
+async function verifyPin(pin) {
+  const s = Store.state.shop || {};
+  if (!s.lock || !s.lock.hash) return false;
+  return (await Auth.hash(String(pin || ''), s.lock.salt)) === s.lock.hash;
+}
+async function setOwnerPin(pin) {
+  const salt = Auth.salt();
+  Store.setShop({ lock: { enabled: true, salt, hash: await Auth.hash(String(pin), salt) } });
+}
 
 /* ---------- derived helpers ---------- */
 const paidOf = (r) => (r.payments || []).reduce((s, p) => s + Number(p.amount || 0), 0);
@@ -269,13 +479,26 @@ const STATUS = { inrepair: 'In Repair', ready: 'Ready', delivered: 'Delivered' }
 const BRANDS = ['Samsung','iPhone','Redmi','Vivo','Oppo','Realme','OnePlus','Poco','Moto','Other'];
 
 /* ---------- UI state ---------- */
-const UI = { tab: 'repairs', filter: 'all', query: '', detailId: null, editingId: null, form: null, billId: null, reportMonth: todayStr().slice(0, 7), reportDay: todayStr() };
+const UI = { tab: 'repairs', filter: 'all', query: '', detailId: null, editingId: null, form: null, billId: null, reportMonth: todayStr().slice(0, 7), reportDay: todayStr(), authView: 'welcome', resetEmail: '', resetCodeShown: '', unlocked: false, staffMode: false, readonly: false, pinBuf: '', pinReturn: 'more' };
 
+function trialChipHTML() {
+  const t = trialInfo();
+  if (t.demo) return '<span class="trialchip">DEMO MODE</span>';
+  if (t.pro) return '<span class="trialchip pro">PRO PLAN</span>';
+  if (t.expired) return '<span class="trialchip low">TRIAL ENDED</span>';
+  return '<span class="trialchip' + (t.left <= 3 ? ' low' : '') + '">' + t.left + ' DAY' + (t.left === 1 ? '' : 'S') + ' FREE TRIAL LEFT</span>';
+}
 function headerHTML() {
   const s = Store.state.shop || {};
   return '<header class="top"><div class="shop">' + esc(s.name || 'ShopBook') + '</div>' +
     '<div class="sub">' + esc([s.place, s.phone].filter(Boolean).join('  •  ')) + '</div>' +
-    '<div class="brand">SHOPBOOK BY JAMSHEER JR</div></header>';
+    '<div class="brand">SHOPBOOK BY JAMSHEER JR</div>' + trialChipHTML() + '</header>';
+}
+function bannersHTML() {
+  let h = '';
+  if (Auth.isDemo()) h += '<div class="demobanner"><span>Demo Mode — sample data only</span><button onclick="App.demoToSignup()">Create free account</button><button onclick="App.exitDemo()">Exit demo</button></div>';
+  else if (trialInfo().expired) h += '<div class="robanner"><span>Trial ended — read-only mode</span><button onclick="App.showPaywall()">Upgrade</button><button onclick="App.exportBackup()">Export data</button></div>';
+  return h;
 }
 function navHTML() {
   const t = UI.tab;
@@ -284,19 +507,122 @@ function navHTML() {
 }
 function render() {
   const app = $('#app');
+  if (!Auth.session) { app.innerHTML = authHTML(); window.scrollTo(0, 0); return; }
   if (!Store.state.shop) { app.innerHTML = setupHTML(); return; }
+  if (trialInfo().expired && !UI.readonly) { app.innerHTML = headerHTML() + '<main>' + paywallHTML() + '</main>'; window.scrollTo(0, 0); return; }
   let body = '';
   if (UI.billId) body = billHTML(UI.billId);
   else if (UI.form) body = formHTML();
   else if (UI.detailId) body = detailHTML(UI.detailId);
   else if (UI.tab === 'repairs') body = homeHTML();
-  else if (UI.tab === 'reports') body = reportsHTML();
+  else if (UI.tab === 'reports') body = sensitiveVisible() ? reportsHTML() : pinHTML();
   else body = moreHTML();
   const fab = (UI.tab === 'repairs' && !UI.form && !UI.detailId && !UI.billId) ? '<button class="fab noprint" onclick="App.newRepair()" aria-label="Add new repair">+</button>' : '';
-  app.innerHTML = headerHTML() + '<main>' + body + '</main>' + fab + navHTML();
+  app.innerHTML = headerHTML() + bannersHTML() + '<main>' + body + '</main>' + fab + navHTML();
   animateCounts();
   if (UI.form) afterFormRender();
   window.scrollTo(0, 0);
+}
+
+/* ---------- auth screens ---------- */
+function authShell(inner) {
+  return '<header class="top"><div class="shop">ShopBook</div><div class="sub">Mobile service shop manager</div><div class="brand">SHOPBOOK BY JAMSHEER JR</div></header><main><div class="authwrap">' + inner + '</div></main>';
+}
+function pwField(id, label, ph) {
+  return '<label>' + label + '</label><div class="pw-wrap"><input id="' + id + '" type="password" placeholder="' + ph + '" autocomplete="current-password"><button type="button" onclick="App.togglePw(\'' + id + '\')" aria-label="Show password">👁</button></div>';
+}
+function googleBtn() {
+  return '<button class="gbtn" onclick="App.google()"><span class="g">G</span> Continue with Google</button>';
+}
+function authHTML() {
+  if (UI.authView === 'login') return authShell(loginHTML());
+  if (UI.authView === 'signup') return authShell(signupHTML());
+  if (UI.authView === 'forgot') return authShell(forgotHTML());
+  if (UI.authView === 'reset') return authShell(resetHTML());
+  return authShell(welcomeHTML());
+}
+function welcomeHTML() {
+  const legacy = Store.legacyShop();
+  const feat = (ic, t) => '<div class="feat"><span class="fi">' + ic + '</span>' + t + '</div>';
+  let h = '<div class="logo">🔧</div><h2 style="text-align:center;font-size:26px;margin:0">ShopBook</h2>' +
+    '<p class="tagline">Repair tracking, billing, khata, staff wages &amp; reports — one app for your mobile service shop.</p>';
+  h += feat('🛠️', 'Repair entry with pattern lock, photo &amp; IMEI check') +
+    feat('💬', 'WhatsApp ready message + digital warranty card') +
+    feat('📊', 'Daily &amp; monthly profit reports') +
+    feat('👥', 'Staff attendance, leave &amp; salary (Wage Book)');
+  if (legacy) h += '<div class="hint" style="margin:12px 0">Shop data found on this device (<b>' + esc(legacy.name || 'your shop') + '</b>). Create a free account to keep it safe — your existing data will be attached automatically.</div>';
+  h += '<button class="bigbtn" style="margin-top:14px" onclick="App.authGo(\'signup\')">Create Free Account</button>' +
+    '<button class="btn" style="width:100%;padding:15px;margin-top:10px" onclick="App.authGo(\'login\')">Login</button>' +
+    '<div class="or">or</div>' +
+    '<button class="btn warn" style="width:100%;padding:15px" onclick="App.enterDemo()">Try Demo (Guest)</button>' +
+    '<p style="text-align:center;color:var(--mut);font-size:13px;margin-top:14px">14 days free trial · No card needed</p>';
+  return h;
+}
+function loginHTML() {
+  return '<button class="linkbtn" onclick="App.authGo(\'welcome\')">← Back</button><h2>Welcome back</h2>' +
+    '<label>Email</label><input id="li-email" type="email" placeholder="you@shop.com" autocomplete="email">' +
+    pwField('li-pw', 'Password', 'Your password') +
+    '<div style="text-align:right"><button class="linkbtn" onclick="App.authGo(\'forgot\')">Forgot password?</button></div>' +
+    '<div class="err" id="li-err"></div>' +
+    '<button class="bigbtn" onclick="App.doLogin()">Login</button>' +
+    '<div class="or">or</div>' + googleBtn() +
+    '<p style="text-align:center;margin-top:16px">New to ShopBook? <button class="linkbtn" onclick="App.authGo(\'signup\')">Create account</button></p>' +
+    '<p style="text-align:center"><button class="linkbtn" onclick="App.enterDemo()">Try Demo (Guest)</button></p>';
+}
+function signupHTML() {
+  const legacy = Store.legacyShop();
+  let h = '<button class="linkbtn" onclick="App.authGo(\'welcome\')">← Back</button><h2>Create your account</h2>' +
+    '<label>Your name *</label><input id="su2-name" placeholder="Owner name" autocomplete="name">' +
+    '<label>Email *</label><input id="su2-email" type="email" placeholder="you@shop.com" autocomplete="email">' +
+    pwField('su2-pw', 'Password *', 'At least 6 characters') +
+    pwField('su2-pw2', 'Confirm password *', 'Repeat password') +
+    '<label>Shop name *</label><input id="su2-shop" placeholder="e.g. CYBER PARK" value="' + esc(legacy ? (legacy.name || '') : '') + '">' +
+    '<label>Place</label><input id="su2-place" placeholder="e.g. Kothamangalam" value="' + esc(legacy ? (legacy.place || '') : '') + '">' +
+    '<label>Shop phone</label><input id="su2-phone" inputmode="tel" placeholder="10-digit mobile" value="' + esc(legacy ? (legacy.phone || '') : '') + '">';
+  if (legacy) h += '<div class="checkrow"><input type="checkbox" id="su2-attach" checked><div><b>Continue with existing shop data</b><br><span style="color:var(--mut)">Repairs, khata &amp; staff already on this device will be attached to your account. Nothing is lost.</span></div></div>';
+  h += '<div class="err" id="su2-err"></div>' +
+    '<button class="bigbtn" style="margin-top:10px" onclick="App.doSignup()">Create Account — 14 Days Free</button>' +
+    '<div class="or">or</div>' + googleBtn() +
+    '<p style="text-align:center;margin-top:16px">Already have an account? <button class="linkbtn" onclick="App.authGo(\'login\')">Login</button></p>';
+  return h;
+}
+function forgotHTML() {
+  return '<button class="linkbtn" onclick="App.authGo(\'login\')">← Back to login</button><h2>Forgot password</h2>' +
+    '<p style="color:var(--mut)">Enter your account email. We will send a 6-digit reset code.</p>' +
+    '<label>Email</label><input id="fp-email" type="email" placeholder="you@shop.com">' +
+    '<div class="err" id="fp-err"></div>' +
+    '<button class="bigbtn" onclick="App.doForgot()">Send Reset Code</button>';
+}
+function resetHTML() {
+  return '<button class="linkbtn" onclick="App.authGo(\'login\')">← Back to login</button><h2>Reset password</h2>' +
+    '<div class="codebox">Reset code sent to <b>' + esc(UI.resetEmail) + '</b><br><span style="font-size:13px;color:var(--mut)">Local mode delivery — email delivery comes with cloud sync:</span><br><b>' + esc(UI.resetCodeShown) + '</b></div>' +
+    '<label>6-digit code</label><input id="rs-code" inputmode="numeric" maxlength="6" placeholder="Enter code">' +
+    pwField('rs-pw', 'New password', 'At least 6 characters') +
+    pwField('rs-pw2', 'Confirm new password', 'Repeat password') +
+    '<div class="err" id="rs-err"></div>' +
+    '<button class="bigbtn" onclick="App.doReset()">Reset Password</button>';
+}
+
+/* ---------- paywall ---------- */
+function paywallHTML() {
+  const plan = (name, price, per, note, best) => '<div class="plan' + (best ? ' best' : '') + '">' + (best ? '<span class="chip" style="background:var(--gold);color:#7c2d12">BEST VALUE</span>' : '') + '<div style="font-weight:800;font-size:17px;margin-top:6px">' + name + '</div><div class="price">' + price + '<span style="font-size:15px;color:var(--mut);font-weight:600">' + per + '</span></div><div style="color:var(--mut);font-size:13px;margin:4px 0 10px">' + note + '</div><button class="bigbtn" onclick="App.upgrade(\'' + name + '\')">Upgrade to ' + name + '</button></div>';
+  return '<div style="text-align:center;padding:10px 0"><div style="font-size:52px">⏰</div><h2>Your 14-day free trial has ended</h2>' +
+    '<p style="color:var(--mut)">Your shop data is safe. Upgrade to keep adding repairs, bills &amp; reports — or view and export your data anytime.</p></div>' +
+    plan('Monthly', '₹299', '/month', 'All features · Cancel anytime', false) +
+    plan('Yearly', '₹2,499', '/year', 'All features · Save 30% vs monthly', true) +
+    '<button class="btn" style="width:100%;padding:14px" onclick="App.viewReadonly()">View my data (read-only)</button>' +
+    '<button class="btn" style="width:100%;padding:14px;margin-top:8px" onclick="App.exportBackup()">Export backup (JSON)</button>' +
+    '<p style="text-align:center;margin-top:14px"><button class="linkbtn" onclick="App.logout()">Logout</button></p>';
+}
+
+/* ---------- owner PIN pad ---------- */
+function pinHTML() {
+  const dots = [0,1,2,3].map((i) => '<div class="pindot' + (UI.pinBuf.length > i ? ' on' : '') + '"></div>').join('');
+  const key = (n) => '<button class="pinkey" onclick="App.pinKey(\'' + n + '\')">' + n + '</button>';
+  return '<div class="lockcard"><div style="font-size:52px">🔒</div><h2>Owner Lock</h2><p style="color:var(--mut)">Enter your 4-digit owner PIN to view reports &amp; staff salaries.</p>' +
+    '<div class="pindots" id="pindots">' + dots + '</div>' +
+    '<div class="pinpad">' + [1,2,3,4,5,6,7,8,9].map(key).join('') + '<span></span>' + key('0') + '<button class="pinkey" onclick="App.pinBack()">⌫</button></div>' +
+    '<button class="btn" onclick="App.tab(\'repairs\')">Back to Repairs</button></div>';
 }
 
 /* ---------- shop setup ---------- */
@@ -576,13 +902,42 @@ function moreHTML() {
   h += khata.length ? khata.map((k) => '<div class="card" style="cursor:default"><div class="t">' + esc(k.customer) + '</div><div class="s">' + esc(k.note || '') + '</div><div style="margin-top:6px">Credit ' + money(k.amount) + ' · Balance <b class="bal">' + money(khataBal(k)) + '</b></div><div class="row" style="margin-top:8px"><button class="btn sm" onclick="App.payKhata(\'' + k.id + '\')">Record Payment</button><button class="btn sm danger" onclick="App.delKhata(\'' + k.id + '\')">Delete</button></div></div>').join('') : '<div class="empty">No khata entries.</div>';
   h += '<h3>Cashbook · Balance ' + money(cbBal) + '</h3><div class="row"><button class="btn primary" onclick="App.addCash(\'in\')">+ Cash In</button><button class="btn warn" onclick="App.addCash(\'out\')">− Cash Out / Expense</button></div>';
   h += cb.length ? '<table style="margin-top:10px">' + cb.slice(0, 30).map((x) => '<tr><td>' + fmtDate(x.date) + '</td><td>' + esc(x.note || '') + '</td><td style="text-align:right"><b style="color:' + (x.type === 'in' ? 'var(--green-d)' : 'var(--red)') + '">' + (x.type === 'in' ? '+' : '−') + money(x.amount) + '</b></td><td><button class="btn sm danger" onclick="App.delCash(\'' + x.id + '\')">✕</button></td></tr>').join('') + '</table>' : '<div class="empty">No cashbook entries.</div>';
-  h += '<h3>Staff</h3><button class="btn primary" onclick="App.addStaff()">+ Add Staff</button>';
-  h += staff.length ? staff.map((s) => '<div class="card" style="cursor:default"><div class="t">' + esc(s.name) + '</div><div class="s">' + esc(s.role || '') + ' · ' + esc(s.wage_type || '') + ' ' + money(s.wage || 0) + '</div><div class="row" style="margin-top:8px"><button class="btn sm" onclick="App.markAttendance(\'' + s.id + '\')">Mark Today</button><button class="btn sm" onclick="App.staffAdvance(\'' + s.id + '\')">Advance</button><button class="btn sm danger" onclick="App.delStaff(\'' + s.id + '\')">Delete</button></div><div class="s" style="margin-top:6px">' + staffSummary(s) + '</div></div>').join('') : '<div class="empty">No staff yet. Full Wage Book module comes in the next batch.</div>';
-  h += '<h3>Settings &amp; Backup</h3><div class="row"><button class="btn" onclick="App.editShop()">Edit Shop Details</button><button class="btn" onclick="App.exportBackup()">Export Backup</button></div>' +
-    '<div class="row" style="margin-top:8px"><button class="btn" onclick="App.toggleSound()">' + (FX.soundOn() ? '🔊 Sound: ON' : '🔇 Sound: OFF') + '</button></div>' +
-    '<div class="row" style="margin-top:8px"><label class="btn" style="text-align:center;margin:0">Import Backup<input type="file" accept=".json,application/json" style="display:none" onchange="App.importBackup(this)"></label>' +
-    '<button class="btn danger" onclick="App.deleteDemo()">Delete Demo Data</button></div>' +
-    '<p style="color:var(--mut);font-size:13px;margin-top:14px">ShopBook by Jamsheer JR · Batch 1<br>Data is stored on this device and is sync-ready for cloud backup.</p>';
+  h += '<h3>Staff</h3>';
+  if (!sensitiveVisible()) {
+    h += '<div class="card lockcard" style="cursor:default"><div style="font-size:40px">🔒</div><div class="t">Staff &amp; salaries locked</div><div class="s">Owner PIN required</div><button class="btn primary" style="margin-top:10px" onclick="App.askPin(\'more\')">Unlock</button></div>';
+  } else {
+    h += '<button class="btn primary" onclick="App.addStaff()">+ Add Staff</button>';
+    h += staff.length ? staff.map((s) => '<div class="card" style="cursor:default"><div class="t">' + esc(s.name) + '</div><div class="s">' + esc(s.role || '') + ' · ' + esc(s.wage_type || '') + ' ' + money(s.wage || 0) + '</div><div class="row" style="margin-top:8px"><button class="btn sm" onclick="App.markAttendance(\'' + s.id + '\')">Mark Today</button><button class="btn sm" onclick="App.staffAdvance(\'' + s.id + '\')">Advance</button><button class="btn sm danger" onclick="App.delStaff(\'' + s.id + '\')">Delete</button></div><div class="s" style="margin-top:6px">' + staffSummary(s) + '</div></div>').join('') : '<div class="empty">No staff yet. Full Wage Book module comes in the next batch.</div>';
+  }
+  h += '<h3>Account &amp; Security</h3>';
+  const user = Auth.currentUser();
+  const t = trialInfo();
+  h += '<div class="card" style="cursor:default">' +
+    (Auth.isDemo()
+      ? '<div class="t">Demo Mode</div><div class="s">Sample shop — create a free account to save your real data.</div><div class="row" style="margin-top:10px"><button class="btn primary" onclick="App.demoToSignup()">Create free account</button><button class="btn" onclick="App.exitDemo()">Exit demo</button></div>'
+      : '<div class="t">' + esc(user ? user.name : '') + '</div><div class="s">' + esc(user ? user.email : '') + '</div><div class="s">Plan: ' + (t.pro ? 'Pro' : t.expired ? 'Trial ended' : 'Free trial — ' + t.left + ' days left') + '</div>' +
+        '<div class="row" style="margin-top:10px">' +
+        (UI.staffMode || (lockEnabled() && !UI.unlocked)
+          ? '<button class="btn primary" onclick="App.ownerMode()">🔓 Owner Mode</button>'
+          : '<button class="btn" onclick="App.staffModeOn()">👥 Staff Mode</button>') +
+        (lockEnabled() ? '<button class="btn" onclick="App.lockNow()">Lock Now</button>' : '') +
+        '</div>' +
+        (sensitiveVisible()
+          ? '<div class="row" style="margin-top:8px"><button class="btn" onclick="App.pinSettings()">' + (lockEnabled() ? 'Change Owner PIN' : 'Set Owner PIN Lock') + '</button>' +
+            (lockEnabled() ? '<button class="btn danger" onclick="App.disablePin()">Remove PIN</button>' : '') + '</div>'
+          : '') +
+        '<div class="row" style="margin-top:8px"><button class="btn danger" onclick="App.logout()">Logout</button></div>') +
+    '</div>';
+  h += '<h3>Settings &amp; Backup</h3>';
+  if (!sensitiveVisible()) {
+    h += '<div class="card lockcard" style="cursor:default"><div style="font-size:40px">🔒</div><div class="t">Settings locked</div><div class="s">Owner PIN required</div><button class="btn primary" style="margin-top:10px" onclick="App.askPin(\'more\')">Unlock</button><div style="margin-top:10px"><button class="btn" onclick="App.exportBackup()">Export Backup</button></div></div>';
+  } else {
+    h += '<div class="row"><button class="btn" onclick="App.editShop()">Edit Shop Details</button><button class="btn" onclick="App.exportBackup()">Export Backup</button></div>' +
+      '<div class="row" style="margin-top:8px"><button class="btn" onclick="App.toggleSound()">' + (FX.soundOn() ? '🔊 Sound: ON' : '🔇 Sound: OFF') + '</button></div>' +
+      '<div class="row" style="margin-top:8px"><label class="btn" style="text-align:center;margin:0">Import Backup<input type="file" accept=".json,application/json" style="display:none" onchange="App.importBackup(this)"></label>' +
+      '<button class="btn danger" onclick="App.deleteDemo()">Delete Demo Data</button></div>';
+  }
+  h += '<p style="color:var(--mut);font-size:13px;margin-top:14px">ShopBook by Jamsheer JR<br>Data is stored on this device and is sync-ready for cloud backup.</p>';
   return h;
 }
 function staffSummary(s) {
@@ -615,6 +970,7 @@ const App = {
     const name = $('#su-name').value.trim();
     if (!name) { $('#su-err').textContent = 'Shop name is required.'; FX.buzz(); return; }
     Store.setShop({ name, place: $('#su-place').value.trim(), phone: $('#su-phone').value.replace(/\D/g, '').slice(-10), upi: $('#su-upi').value.trim(), review: $('#su-review').value.trim(), insta: $('#su-insta').value.trim() });
+    if (!Store.state.shop.trial_started_at) Store.setShop({ trial_started_at: nowISO(), plan: 'trial' });
     toast('Shop saved'); render();
   },
   editShop() {
@@ -629,11 +985,12 @@ const App = {
       '<div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.saveShopEdit()">Save</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>');
   },
   saveShopEdit() {
+    if (!guardWrite()) return;
     Store.setShop({ name: $('#es-name').value.trim(), place: $('#es-place').value.trim(), phone: $('#es-phone').value.replace(/\D/g, '').slice(-10), upi: $('#es-upi').value.trim(), review: $('#es-review').value.trim(), insta: $('#es-insta').value.trim() });
     closeModal(); toast('Shop updated'); render();
   },
   /* repairs */
-  newRepair() { UI.form = blankForm(); UI.detailId = null; render(); },
+  newRepair() { if (!guardWrite()) return; UI.form = blankForm(); UI.detailId = null; render(); },
   editRepair(id) {
     const r = Store.get('repairs', id); if (!r) return;
     UI.form = blankForm({ id: r.id, entry_date: r.entry_date, customer: r.customer, mobile: r.mobile, brand: r.brand, model: r.model, imei_on: !!r.imei, imei: r.imei || '', issue: r.issue, lock_type: r.lock_type || 'none', lock_value: r.lock_value || '', pattern: (r.lock_type === 'pattern' && r.lock_value) ? r.lock_value.split('-').map(Number).filter(Boolean) : [], photo: r.photo || '', total: r.total, advance: '', condition: r.condition || [], warranty: r.warranty, technician: r.technician || '', status: r.status });
@@ -667,6 +1024,7 @@ const App = {
     img.src = URL.createObjectURL(file);
   },
   saveRepair(another) {
+    if (!guardWrite()) return;
     const f = collectForm();
     const err = $('#f-err');
     if (!f.model) { err.textContent = 'Model is required.'; FX.buzz(); return; }
@@ -685,6 +1043,7 @@ const App = {
   },
   openDetail(id) { UI.detailId = id; render(); },
   setStatus(id, status) {
+    if (!guardWrite()) return;
     const r = Store.get('repairs', id); if (!r) return;
     if (status === 'delivered') {
       const bal = balanceOf(r);
@@ -696,6 +1055,7 @@ const App = {
     Store.upsert('repairs', r); FX.haptic(10); toast('Status: ' + STATUS[status]); render();
   },
   confirmDeliver(id) {
+    if (!guardWrite()) return;
     const r = Store.get('repairs', id); if (!r) return;
     const amt = Number($('#dl-amt').value || 0);
     if (amt > 0) r.payments.push({ id: uid(), amount: amt, date: todayStr(), note: 'Delivery payment', created_at: nowISO() });
@@ -707,13 +1067,14 @@ const App = {
     openModal('<h2>Record Payment</h2><p>Balance: <b>' + money(balanceOf(r)) + '</b></p><label>Amount (₹)</label><input id="pay-amt" type="number" min="0" value="' + balanceOf(r) + '"><label>Date</label><input id="pay-date" type="date" value="' + todayStr() + '"><label>Note</label><input id="pay-note" placeholder="e.g. Balance / Advance"><div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.savePayment(\'' + id + '\')">Save Payment</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>');
   },
   savePayment(id) {
+    if (!guardWrite()) return;
     const r = Store.get('repairs', id); if (!r) return;
     const amt = Number($('#pay-amt').value || 0);
     if (amt <= 0) { toast('Enter an amount', 'err'); return; }
     r.payments.push({ id: uid(), amount: amt, date: $('#pay-date').value || todayStr(), note: $('#pay-note').value.trim() || 'Payment', created_at: nowISO() });
     Store.upsert('repairs', r); closeModal(); FX.haptic(10); toast('Payment saved'); render();
   },
-  deleteRepair(id) { if (confirm('Delete this repair?')) { Store.softDelete('repairs', id); UI.detailId = null; toast('Deleted', 'info'); render(); } },
+  deleteRepair(id) { if (!guardWrite()) return; if (confirm('Delete this repair?')) { Store.softDelete('repairs', id); UI.detailId = null; toast('Deleted', 'info'); render(); } },
   whatsappReady(id) {
     const r = Store.get('repairs', id); if (!r) return;
     const s = Store.state.shop || {};
@@ -743,35 +1104,136 @@ const App = {
   reportMonth(v) { UI.reportMonth = v; render(); },
   /* khata */
   addKhata() { openModal('<h2>Add Khata</h2><label>Customer</label><input id="k-name"><label>Mobile</label><input id="k-mobile" inputmode="tel"><label>Credit amount (₹)</label><input id="k-amt" type="number" min="0"><label>Note</label><input id="k-note"><div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.saveKhata()">Save</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>'); },
-  saveKhata() { const n = $('#k-name').value.trim(); if (!n) { toast('Customer name needed', 'err'); return; } Store.upsert('khata', { id: uid(), created_at: nowISO(), deleted: false, customer: n, mobile: $('#k-mobile').value.replace(/\D/g, '').slice(-10), amount: Number($('#k-amt').value || 0), note: $('#k-note').value.trim(), date: todayStr(), payments: [] }); closeModal(); toast('Khata saved'); render(); },
+  saveKhata() { if (!guardWrite()) return; const n = $('#k-name').value.trim(); if (!n) { toast('Customer name needed', 'err'); return; } Store.upsert('khata', { id: uid(), created_at: nowISO(), deleted: false, customer: n, mobile: $('#k-mobile').value.replace(/\D/g, '').slice(-10), amount: Number($('#k-amt').value || 0), note: $('#k-note').value.trim(), date: todayStr(), payments: [] }); closeModal(); toast('Khata saved'); render(); },
   payKhata(id) { openModal('<h2>Khata Payment</h2><label>Amount (₹)</label><input id="kp-amt" type="number" min="0"><div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.saveKhataPay(\'' + id + '\')">Save</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>'); },
-  saveKhataPay(id) { const k = Store.get('khata', id); if (!k) return; const a = Number($('#kp-amt').value || 0); if (a <= 0) { toast('Enter amount', 'err'); return; } k.payments.push({ id: uid(), amount: a, date: todayStr(), created_at: nowISO() }); Store.upsert('khata', k); closeModal(); toast('Payment saved'); render(); },
-  delKhata(id) { if (confirm('Delete this khata entry?')) { Store.softDelete('khata', id); render(); } },
+  saveKhataPay(id) { if (!guardWrite()) return; const k = Store.get('khata', id); if (!k) return; const a = Number($('#kp-amt').value || 0); if (a <= 0) { toast('Enter amount', 'err'); return; } k.payments.push({ id: uid(), amount: a, date: todayStr(), created_at: nowISO() }); Store.upsert('khata', k); closeModal(); toast('Payment saved'); render(); },
+  delKhata(id) { if (!guardWrite()) return; if (confirm('Delete this khata entry?')) { Store.softDelete('khata', id); render(); } },
   /* cashbook */
   addCash(type) { openModal('<h2>' + (type === 'in' ? 'Cash In' : 'Cash Out / Expense') + '</h2><label>Amount (₹)</label><input id="c-amt" type="number" min="0"><label>Date</label><input id="c-date" type="date" value="' + todayStr() + '"><label>Note</label><input id="c-note" placeholder="e.g. Spare parts / Rent"><div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.saveCash(\'' + type + '\')">Save</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>'); },
-  saveCash(type) { const a = Number($('#c-amt').value || 0); if (a <= 0) { toast('Enter amount', 'err'); return; } Store.upsert('cashbook', { id: uid(), created_at: nowISO(), deleted: false, type, amount: a, date: $('#c-date').value || todayStr(), note: $('#c-note').value.trim() }); closeModal(); toast('Saved'); render(); },
-  delCash(id) { if (confirm('Delete this entry?')) { Store.softDelete('cashbook', id); render(); } },
+  saveCash(type) { if (!guardWrite()) return; const a = Number($('#c-amt').value || 0); if (a <= 0) { toast('Enter amount', 'err'); return; } Store.upsert('cashbook', { id: uid(), created_at: nowISO(), deleted: false, type, amount: a, date: $('#c-date').value || todayStr(), note: $('#c-note').value.trim() }); closeModal(); toast('Saved'); render(); },
+  delCash(id) { if (!guardWrite()) return; if (confirm('Delete this entry?')) { Store.softDelete('cashbook', id); render(); } },
   /* staff (basic in Batch 1; advanced Wage Book next batch) */
   addStaff() { openModal('<h2>Add Staff</h2><label>Name</label><input id="st-name"><label>Role</label><input id="st-role" placeholder="Technician / Helper"><label>Wage type</label><select id="st-type"><option value="daily">Daily wage</option><option value="monthly">Monthly salary</option><option value="commission">Per-job commission</option></select><label>Wage amount (₹)</label><input id="st-wage" type="number" min="0"><div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.saveStaff()">Save</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>'); },
-  saveStaff() { const n = $('#st-name').value.trim(); if (!n) { toast('Name needed', 'err'); return; } Store.upsert('staff', { id: uid(), created_at: nowISO(), deleted: false, name: n, role: $('#st-role').value.trim(), wage_type: $('#st-type').value, wage: Number($('#st-wage').value || 0), attendance: {}, advances: [] }); closeModal(); toast('Staff saved'); render(); },
+  saveStaff() { if (!guardWrite()) return; const n = $('#st-name').value.trim(); if (!n) { toast('Name needed', 'err'); return; } Store.upsert('staff', { id: uid(), created_at: nowISO(), deleted: false, name: n, role: $('#st-role').value.trim(), wage_type: $('#st-type').value, wage: Number($('#st-wage').value || 0), attendance: {}, advances: [] }); closeModal(); toast('Staff saved'); render(); },
   markAttendance(id) { openModal('<h2>Mark Today</h2><div class="row"><button class="btn primary" onclick="App.saveAtt(\'' + id + '\',\'present\')">Present</button><button class="btn" onclick="App.saveAtt(\'' + id + '\',\'half\')">Half Day</button></div><div class="row" style="margin-top:8px"><button class="btn warn" onclick="App.saveAtt(\'' + id + '\',\'leave\')">Leave</button><button class="btn danger" onclick="App.saveAtt(\'' + id + '\',\'absent\')">Absent</button></div>'); },
-  saveAtt(id, v) { const s = Store.get('staff', id); if (!s) return; s.attendance = s.attendance || {}; s.attendance[todayStr()] = v; Store.upsert('staff', s); closeModal(); toast('Marked ' + v); render(); },
+  saveAtt(id, v) { if (!guardWrite()) return; const s = Store.get('staff', id); if (!s) return; s.attendance = s.attendance || {}; s.attendance[todayStr()] = v; Store.upsert('staff', s); closeModal(); toast('Marked ' + v); render(); },
   staffAdvance(id) { openModal('<h2>Staff Advance</h2><label>Amount (₹)</label><input id="sa-amt" type="number" min="0"><div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.saveAdvance(\'' + id + '\')">Save</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>'); },
-  saveAdvance(id) { const s = Store.get('staff', id); if (!s) return; const a = Number($('#sa-amt').value || 0); if (a <= 0) { toast('Enter amount', 'err'); return; } s.advances = s.advances || []; s.advances.push({ id: uid(), amount: a, date: todayStr(), created_at: nowISO() }); Store.upsert('staff', s); closeModal(); toast('Advance saved'); render(); },
-  delStaff(id) { if (confirm('Delete this staff member?')) { Store.softDelete('staff', id); render(); } },
+  saveAdvance(id) { if (!guardWrite()) return; const s = Store.get('staff', id); if (!s) return; const a = Number($('#sa-amt').value || 0); if (a <= 0) { toast('Enter amount', 'err'); return; } s.advances = s.advances || []; s.advances.push({ id: uid(), amount: a, date: todayStr(), created_at: nowISO() }); Store.upsert('staff', s); closeModal(); toast('Advance saved'); render(); },
+  delStaff(id) { if (!guardWrite()) return; if (confirm('Delete this staff member?')) { Store.softDelete('staff', id); render(); } },
   /* backup */
   exportBackup() {
     const blob = new Blob([Store.exportJSON()], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'shopbook-backup-' + todayStr() + '.json'; a.click(); URL.revokeObjectURL(a.href); toast('Backup downloaded');
   },
   importBackup(input) {
+    if (!guardWrite()) return;
     const f = input.files && input.files[0]; if (!f) return;
     f.text().then((t) => { try { Store.importJSON(t); toast('Backup restored'); UI.detailId = null; UI.form = null; render(); } catch (e) { toast('Invalid backup file', 'err'); } });
   },
   deleteDemo() {
+    if (!guardWrite()) return;
     if (!confirm('Delete all demo data?')) return;
     ['repairs', 'khata', 'cashbook', 'staff'].forEach((c) => (Store.state[c] || []).forEach((r) => { if (r.demo) { r.deleted = true; r.updated_at = nowISO(); } }));
     Store.save(); toast('Demo data deleted', 'info'); render();
+  },
+  /* auth & onboarding */
+  authGo(v) { UI.authView = v; render(); },
+  togglePw(id) { const el = $('#' + id); if (el) el.type = el.type === 'password' ? 'text' : 'password'; },
+  google() { Auth.signInGoogle(); },
+  async doLogin() {
+    const err = $('#li-err');
+    try {
+      const u = await Auth.signIn($('#li-email').value, $('#li-pw').value);
+      UI.unlocked = false; UI.staffMode = false; UI.readonly = false; UI.tab = 'repairs';
+      toast('Welcome back, ' + u.name.split(' ')[0]); FX.haptic(12); render();
+    } catch (e) { err.textContent = e.message; FX.buzz(); }
+  },
+  async doSignup() {
+    const err = $('#su2-err');
+    const pw = $('#su2-pw').value, pw2 = $('#su2-pw2').value;
+    if (pw !== pw2) { err.textContent = 'Passwords do not match.'; FX.buzz(); return; }
+    if (!$('#su2-shop').value.trim()) { err.textContent = 'Shop name is required.'; FX.buzz(); return; }
+    try {
+      const attachEl = $('#su2-attach');
+      const u = await Auth.signUp({ name: $('#su2-name').value, email: $('#su2-email').value, password: pw, shopName: $('#su2-shop').value, place: $('#su2-place').value, phone: $('#su2-phone').value, attachExisting: !!(attachEl && attachEl.checked) });
+      UI.unlocked = false; UI.staffMode = false; UI.readonly = false; UI.tab = 'repairs';
+      toast('Account created — 14 days free 🎉'); FX.haptic(15); render();
+    } catch (e) { err.textContent = e.message; FX.buzz(); }
+  },
+  async doForgot() {
+    const err = $('#fp-err');
+    try {
+      const email = $('#fp-email').value.trim().toLowerCase();
+      UI.resetCodeShown = await Auth.requestReset(email);
+      UI.resetEmail = email;
+      UI.authView = 'reset'; toast('Reset code sent'); render();
+    } catch (e) { err.textContent = e.message; FX.buzz(); }
+  },
+  async doReset() {
+    const err = $('#rs-err');
+    if ($('#rs-pw').value !== $('#rs-pw2').value) { err.textContent = 'Passwords do not match.'; FX.buzz(); return; }
+    try {
+      await Auth.resetPassword(UI.resetEmail, $('#rs-code').value, $('#rs-pw').value);
+      UI.authView = 'login'; UI.resetCodeShown = '';
+      toast('Password reset — please login'); render();
+    } catch (e) { err.textContent = e.message; FX.buzz(); }
+  },
+  enterDemo() { Auth.enterDemo(); UI.unlocked = false; UI.staffMode = false; UI.readonly = false; UI.tab = 'repairs'; toast('Demo Mode — explore freely', 'info'); render(); },
+  exitDemo() { Auth.exitDemo(); UI.authView = 'welcome'; UI.tab = 'repairs'; render(); },
+  demoToSignup() { Auth.exitDemo(); UI.authView = 'signup'; render(); },
+  logout() { if (!confirm('Logout from ShopBook?')) return; Auth.signOut(); UI.unlocked = false; UI.staffMode = false; UI.readonly = false; UI.detailId = null; UI.form = null; UI.billId = null; UI.authView = 'welcome'; toast('Logged out', 'info'); render(); },
+  /* trial / paywall */
+  showPaywall() { UI.readonly = false; render(); },
+  viewReadonly() { UI.readonly = true; render(); },
+  upgrade(plan) { toast(plan + ' plan: online payment connects soon — your data stays safe. Contact ShopBook support to activate.', 'info'); },
+  /* owner lock / staff mode */
+  staffModeOn() { UI.staffMode = true; UI.unlocked = false; toast('Staff Mode — owner sections hidden', 'info'); render(); },
+  ownerMode() {
+    if (lockEnabled()) { UI.pinReturn = 'more'; UI.pinBuf = ''; UI.tab = 'reports'; render(); return; }
+    UI.staffMode = false; toast('Owner Mode'); render();
+  },
+  askPin(ret) { UI.pinReturn = ret || 'more'; UI.pinBuf = ''; UI.tab = 'reports'; render(); },
+  pinKey(n) {
+    if (UI.pinBuf.length >= 4) return;
+    UI.pinBuf += n; FX.tap();
+    const d = $('#pindots'); if (d) d.innerHTML = [0,1,2,3].map((i) => '<div class="pindot' + (UI.pinBuf.length > i ? ' on' : '') + '"></div>').join('');
+    if (UI.pinBuf.length === 4) this.tryUnlock();
+  },
+  pinBack() { UI.pinBuf = UI.pinBuf.slice(0, -1); render(); },
+  async tryUnlock() {
+    if (await verifyPin(UI.pinBuf)) {
+      UI.unlocked = true; UI.staffMode = false; UI.pinBuf = '';
+      toast('Unlocked 🔓'); FX.haptic(12);
+      UI.tab = UI.pinReturn || 'more'; render();
+    } else {
+      FX.buzz(); FX.haptic(30);
+      const d = $('#pindots'); if (d) { d.classList.add('shake'); setTimeout(() => { UI.pinBuf = ''; render(); }, 350); }
+      else { UI.pinBuf = ''; render(); }
+      toast('Wrong PIN', 'err');
+    }
+  },
+  lockNow() { UI.unlocked = false; toast('Locked 🔒', 'info'); render(); },
+  pinSettings() {
+    openModal('<h2>' + (lockEnabled() ? 'Change Owner PIN' : 'Set Owner PIN Lock') + '</h2><p style="color:var(--mut);font-size:14px">Reports, staff salaries &amp; settings will need this 4-digit PIN.</p>' +
+      '<label>New 4-digit PIN</label><input id="pin-new" inputmode="numeric" maxlength="4" placeholder="••••">' +
+      '<label>Confirm PIN</label><input id="pin-new2" inputmode="numeric" maxlength="4" placeholder="••••">' +
+      '<div class="err" id="pin-err"></div>' +
+      '<div class="row" style="margin-top:14px"><button class="btn primary" onclick="App.savePin()">Save PIN</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>');
+  },
+  async savePin() {
+    const p1 = $('#pin-new').value.trim(), p2 = $('#pin-new2').value.trim();
+    if (!/^\d{4}$/.test(p1)) { $('#pin-err').textContent = 'PIN must be exactly 4 digits.'; FX.buzz(); return; }
+    if (p1 !== p2) { $('#pin-err').textContent = 'PINs do not match.'; FX.buzz(); return; }
+    await setOwnerPin(p1);
+    UI.unlocked = true; closeModal(); toast('Owner PIN set 🔒'); render();
+  },
+  disablePin() {
+    openModal('<h2>Remove Owner PIN</h2><label>Enter current PIN</label><input id="pin-cur" inputmode="numeric" maxlength="4" placeholder="••••"><div class="err" id="pin-err"></div><div class="row" style="margin-top:14px"><button class="btn danger" onclick="App.confirmDisablePin()">Remove PIN</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>');
+  },
+  async confirmDisablePin() {
+    if (!(await verifyPin($('#pin-cur').value.trim()))) { $('#pin-err').textContent = 'Wrong PIN.'; FX.buzz(); return; }
+    Store.setShop({ lock: { enabled: false } });
+    UI.unlocked = false; closeModal(); toast('Owner PIN removed', 'info'); render();
   }
 };
 window.App = App;
