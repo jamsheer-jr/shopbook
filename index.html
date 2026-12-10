@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16a34a">
+<title>ShopBook by Jamsheer JR</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--green:#16a34a;--green-d:#15803d;--green-l:#dcfce7;--green-xl:#f0fdf4;--ink:#14231a;--mut:#64748b;--line:#e2e8f0;--amber:#d97706;--red:#dc2626;--blue:#2563eb;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f7f5;color:var(--ink)}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:#fff;box-shadow:0 0 24px rgba(0,0,0,.06);display:flex;flex-direction:column}
+header.top{padding:16px 16px 10px;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff}
+header.top .shop{font-size:22px;font-weight:800;line-height:1.15}
+header.top .sub{font-size:13px;opacity:.92;margin-top:2px}
+header.top .brand{font-size:11px;opacity:.85;margin-top:6px;letter-spacing:.4px}
+main{flex:1;padding:14px 14px 96px}
+h2{font-size:19px;margin:4px 0 12px}h3{font-size:15px;margin:18px 0 8px}
+.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.counter{border:2px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;cursor:pointer;background:#fff}
+.counter.on{border-color:var(--green);background:var(--green-xl)}
+.counter .n{font-size:22px;font-weight:800}.counter .l{font-size:11px;color:var(--mut)}
+.bigbtn{display:block;width:100%;padding:16px;border:0;border-radius:16px;background:var(--green);color:#fff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(22,163,74,.3)}
+.btn{display:inline-block;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer;font-size:14px;color:var(--ink)}
+.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.warn{background:#fff7ed;border-color:#fed7aa;color:var(--amber)}
+.btn.danger{background:#fef2f2;border-color:#fecaca;color:var(--red)}
+.btn.wa{background:#25d366;color:#fff;border-color:#25d366}
+.btn.sm{padding:7px 10px;font-size:13px;border-radius:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green-l);border-color:var(--green)}
+label{font-size:13px;font-weight:700;display:block;margin:14px 0 6px}
+label .opt{color:var(--mut);font-weight:400}
+.err{color:var(--red);font-size:13px;margin-top:4px;min-height:16px}
+.hint{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:8px}
+.card{border:1.5px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px;background:#fff;cursor:pointer}
+.card:active{background:var(--green-xl)}
+.card .t{font-weight:800;font-size:16px}.card .s{color:var(--mut);font-size:13px;margin-top:2px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.chip.inrepair{background:#fef3c7;color:#92400e}.chip.ready{background:var(--green-l);color:var(--green-d)}.chip.delivered{background:#e0e7ff;color:#3730a3}
+.chip.demo{background:#f1f5f9;color:var(--mut)}
+.money{font-weight:800}.bal{color:var(--red)}.paid{color:var(--green-d)}
+nav.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1.5px solid var(--line);display:flex;z-index:20}
+nav.bottom button{flex:1;padding:12px 4px 14px;background:none;border:0;font-size:13px;font-weight:700;color:var(--mut);cursor:pointer}
+nav.bottom button.on{color:var(--green-d)}
+nav.bottom .ic{display:block;font-size:20px;margin-bottom:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.bchip{padding:8px 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:14px;font-weight:600}
+.bchip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.lockgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lockgrid .bchip{text-align:center}
+.checks{display:flex;gap:6px;flex-wrap:wrap}
+.checks label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:8px 12px;margin:0;font-weight:600;cursor:pointer}
+.checks input{width:auto}
+.patwrap{background:#0f172a;border-radius:16px;padding:14px;display:inline-block}
+.patgrid{display:grid;grid-template-columns:repeat(3,56px);gap:14px;touch-action:none;user-select:none}
+.dot{width:56px;height:56px;border-radius:50%;border:2px solid #475569;color:#e2e8f0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;background:#1e293b}
+.dot.hit{background:var(--green);border-color:#4ade80;color:#fff}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.kv b{text-align:right}
+.photo{max-width:100%;border-radius:12px;border:1.5px solid var(--line)}
+.empty{text-align:center;color:var(--mut);padding:36px 10px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:#fff;width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px}
+.bill{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:18px}
+.bill .bh{text-align:center;border-bottom:2px solid var(--green);padding-bottom:10px;margin-bottom:10px}
+.wcard{border-radius:18px;padding:20px;color:#fff;background:linear-gradient(135deg,#16a34a,#14532d)}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#14231a;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{border:1.5px solid var(--line);border-radius:14px;padding:12px}.stat .n{font-size:20px;font-weight:800}.stat .l{font-size:12px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+@media print{body{background:#fff}#app{box-shadow:none;max-width:none}header.top,nav.bottom,.noprint{display:none!important}main{padding:0}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script>
+'use strict';
+/* ================= ShopBook by Jamsheer JR — Batch 1 =================
+   Data layer is sync-ready for Firebase Firestore (Batch 2):
+   every record has a stable string id (crypto.randomUUID),
+   created_at / updated_at ISO timestamps, and soft-delete via
+   deleted:true. All persistence goes through the Store module
+   below, so Firestore sync can replace it without touching UI. */
+
+/* ---------- utils ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now() + '-' + Math.random().toString(16).slice(2));
+const nowISO = () => new Date().toISOString();
+const todayStr = () => new Date().toISOString().slice(0, 10);
+const money = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
+const fmtDate = (iso) => { if (!iso) return '—'; const d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'}); };
+const fmtDT = (iso) => { if (!iso) return '—'; const d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleString('en-IN', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'}); };
+function luhnOk(num) {
+  if (!/^\d{15}$/.test(num)) return false;
+  let sum = 0;
+  for (let i = 0; i < 15; i++) {
+    let d = +num[14 - i];
+    if (i % 2 === 1) { d *= 2; if (d > 9) d -= 9; }
+    sum += d;
+  }
+  return sum % 10 === 0;
+}
+function toast(msg) {
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  $('#toast-root').appendChild(t); setTimeout(() => t.remove(), 2600);
+}
+
+/* ---------- Store (persistence layer — Firestore-ready) ---------- */
+const Store = {
+  KEY: 'shopbook_v1',
+  state: null,
+  blank() {
+    return { version: 1, shop: null, repairs: [], khata: [], cashbook: [], staff: [], meta: { seeded: false, shop_id: uid(), updated_at: nowISO() } };
+  },
+  /* Multi-tenant: one active shop locally in Batch 1, but every
+     record already carries shop_id so Batch 2 can map records
+     straight into Firestore shops/{shopId}/... subcollections. */
+  activeShopId() { return (this.state.shop && this.state.shop.id) || this.state.meta.shop_id; },
+  load() {
+    try {
+      const raw = localStorage.getItem(this.KEY);
+      this.state = raw ? JSON.parse(raw) : this.blank();
+    } catch (e) { this.state = this.blank(); }
+    if (!this.state.meta) this.state.meta = { seeded: false };
+    if (!this.state.meta.shop_id) this.state.meta.shop_id = (this.state.shop && this.state.shop.id) || uid();
+    if (!this.state.meta.seeded) { this.seed(); this.state.meta.seeded = true; this.save(); }
+    return this.state;
+  },
+  save() {
+    this.state.meta.updated_at = nowISO();
+    try { localStorage.setItem(this.KEY, JSON.stringify(this.state)); }
+    catch (e) { toast('Storage full — export a backup'); }
+  },
+  all(coll) { const sid = this.activeShopId(); return (this.state[coll] || []).filter((r) => !r.deleted && (!r.shop_id || r.shop_id === sid)); },
+  get(coll, id) { const sid = this.activeShopId(); return (this.state[coll] || []).find((r) => r.id === id && !r.deleted && (!r.shop_id || r.shop_id === sid)) || null; },
+  upsert(coll, rec) {
+    const list = this.state[coll] || (this.state[coll] = []);
+    const i = list.findIndex((r) => r.id === rec.id);
+    rec.shop_id = rec.shop_id || this.activeShopId();
+    ['payments', 'advances'].forEach((k) => { if (Array.isArray(rec[k])) rec[k].forEach((p) => { p.shop_id = p.shop_id || rec.shop_id; }); });
+    rec.updated_at = nowISO();
+    if (i >= 0) list[i] = rec; else { rec.created_at = rec.created_at || nowISO(); list.unshift(rec); }
+    this.save(); return rec;
+  },
+  softDelete(coll, id) {
+    const r = (this.state[coll] || []).find((x) => x.id === id);
+    if (r) { r.deleted = true; r.updated_at = nowISO(); this.save(); }
+  },
+  setShop(shop) {
+    const id = (this.state.shop && this.state.shop.id) || this.state.meta.shop_id || uid();
+    this.state.meta.shop_id = id;
+    this.state.shop = Object.assign({}, this.state.shop || {}, shop, { id, updated_at: nowISO() });
+    this.save();
+  },
+  exportJSON() { return JSON.stringify(this.state, null, 2); },
+  importJSON(text) {
+    const data = JSON.parse(text);
+    if (!data || typeof data !== 'object' || !Array.isArray(data.repairs)) throw new Error('Not a ShopBook backup');
+    this.state = Object.assign(this.blank(), data);
+    this.state.meta = Object.assign({ seeded: true }, this.state.meta || {});
+    if (this.state.shop && this.state.shop.id) this.state.meta.shop_id = this.state.shop.id;
+    if (!this.state.meta.shop_id) this.state.meta.shop_id = uid();
+    this.save();
+  },
+  seed() {
+    const mk = (o) => Object.assign({ id: uid(), shop_id: this.state.meta.shop_id, created_at: nowISO(), updated_at: nowISO(), deleted: false, demo: true, payments: [], condition: [], lock_type: 'none', lock_value: '', photo: '', imei: '', warranty: 'No Warranty', technician: '', ready_at: null, delivered_at: null }, o);
+    const d1 = new Date(Date.now() - 2 * 864e5).toISOString();
+    this.state.repairs = [
+      mk({ entry_date: todayStr(), customer: 'Demo Customer', mobile: '9876543210', brand: 'Samsung', model: 'Galaxy A14', issue: 'Broken display', total: 3500, advance: 500, status: 'inrepair', warranty: '1 month', created_at: d1, payments: [{ id: uid(), amount: 500, date: todayStr(), note: 'Advance', created_at: d1 }] }),
+      mk({ entry_date: todayStr(), customer: 'Demo Ravi', mobile: '9123456780', brand: 'Redmi', model: 'Note 12', issue: 'Not charging', total: 1200, advance: 0, status: 'ready', ready_at: nowISO(), warranty: '15 days', payments: [] }),
+      mk({ entry_date: todayStr(), customer: 'Demo Anas', mobile: '9988776655', brand: 'Vivo', model: 'Y22', issue: 'Battery replacement', total: 1800, advance: 1800, status: 'delivered', ready_at: nowISO(), delivered_at: nowISO(), warranty: '3 months', payments: [{ id: uid(), amount: 1800, date: todayStr(), note: 'Full payment', created_at: nowISO() }] })
+    ];
+    this.state.repairs.forEach((r) => (r.payments || []).forEach((p) => { p.shop_id = r.shop_id; }));
+  }
+};
+Store.load();
+
+/* ---------- derived helpers ---------- */
+const paidOf = (r) => (r.payments || []).reduce((s, p) => s + Number(p.amount || 0), 0);
+const balanceOf = (r) => Math.max(0, Number(r.total || 0) - paidOf(r));
+const WARRANTY_DAYS = { 'No Warranty': 0, '7 days': 7, '15 days': 15, '1 month': 30, '3 months': 90, '6 months': 180 };
+function warrantyTill(r) {
+  const days = WARRANTY_DAYS[r.warranty] || 0;
+  if (!days) return null;
+  const base = r.delivered_at || r.ready_at || r.created_at;
+  return new Date(new Date(base).getTime() + days * 864e5).toISOString();
+}
+const STATUS = { inrepair: 'In Repair', ready: 'Ready', delivered: 'Delivered' };
+const BRANDS = ['Samsung','iPhone','Redmi','Vivo','Oppo','Realme','OnePlus','Poco','Moto','Other'];
+
+/* ---------- UI state ---------- */
+const UI = { tab: 'repairs', filter: 'all', query: '', detailId: null, editingId: null, form: null, billId: null, reportMonth: todayStr().slice(0, 7), reportDay: todayStr() };
+
+function headerHTML() {
+  const s = Store.state.shop || {};
+  return '<header class="top"><div class="shop">' + esc(s.name || 'ShopBook') + '</div>' +
+    '<div class="sub">' + esc([s.place, s.phone].filter(Boolean).join('  •  ')) + '</div>' +
+    '<div class="brand">SHOPBOOK BY JAMSHEER JR</div></header>';
+}
+function navHTML() {
+  const t = UI.tab;
+  const b = (id, ic, l) => '<button class="' + (t === id ? 'on' : '') + '" onclick="App.tab(\'' + id + '\')"><span class="ic">' + ic + '</span>' + l + '</button>';
+  return '<nav class="bottom">' + b('repairs', '🔧', 'Repairs') + b('reports', '📊', 'Reports') + b('more', '☰', 'More') + '</nav>';
+}
+function render() {
+  const app = $('#app');
+  if (!Store.state.shop) { app.innerHTML = setupHTML(); return; }
+  let body = '';
+  if (UI.billId) body = billHTML(UI.billId);
+  else if (UI.form) body = formHTML();
+  else if (UI.detailId) body = detailHTML(UI.detailId);
+  else if (UI.tab === 'repairs') body = homeHTML();
+  else if (UI.tab === 'reports') body = reportsHTML();
+  else body = moreHTML();
+  app.innerHTML = headerHTML() + '<main>' + body + '</main>' + navHTML();
+  if (UI.form) afterFormRender();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- shop setup ---------- */
+function setupHTML() {
+  const s = Store.state.shop || {};
+  return '<header class="top"><div class="shop">ShopBook</div><div class="sub">Set up your shop to begin</div><div class="brand">SHOPBOOK BY JAMSHEER JR</div></header>' +
+  '<main><h2>Shop Setup</h2>' +
+  '<label>Shop name *</label><input id="su-name" value="' + esc(s.name || '') + '" placeholder="e.g. CYBER PARK">' +
+  '<label>Place</label><input id="su-place" value="' + esc(s.place || '') + '" placeholder="e.g. Kothamangalam">' +
+  '<label>Shop phone</label><input id="su-phone" value="' + esc(s.phone || '') + '" inputmode="tel" placeholder="10-digit mobile">' +
+  '<label>UPI ID <span class="opt">(shown in WhatsApp ready message)</span></label><input id="su-upi" value="' + esc(s.upi || '') + '" placeholder="shop@okhdfcbank">' +
+  '<label>Google review link</label><input id="su-review" value="' + esc(s.review || '') + '" placeholder="https://g.page/...">' +
+  '<label>Instagram link</label><input id="su-insta" value="' + esc(s.insta || '') + '" placeholder="https://instagram.com/...">' +
+  '<div class="err" id="su-err"></div>' +
+  '<button class="bigbtn" onclick="App.saveSetup()">Save &amp; Start</button></main>';
+}
+
+/* ---------- home / repair list ---------- */
+function filteredRepairs() {
+  let list = Store.all('repairs');
+  if (UI.filter !== 'all') list = list.filter((r) => r.status === UI.filter);
+  const q = UI.query.trim().toLowerCase();
+  if (q) list = list.filter((r) => [r.customer, r.mobile, r.imei, r.brand, r.model, r.issue].join(' ').toLowerCase().includes(q));
+  return list;
+}
+function homeHTML() {
+  const all = Store.all('repairs');
+  const c = (f) => f === 'all' ? all.length : all.filter((r) => r.status === f).length;
+  const ctr = (f, l) => '<div class="counter' + (UI.filter === f ? ' on' : '') + '" onclick="App.filter(\'' + f + '\')"><div class="n">' + c(f) + '</div><div class="l">' + l + '</div></div>';
+  let h = '<div class="counters">' + ctr('all', 'All') + ctr('inrepair', 'In Repair') + ctr('ready', 'Ready') + ctr('delivered', 'Delivered') + '</div>';
+  h += '<button class="bigbtn" onclick="App.newRepair()">+ Add New Repair</button>';
+  h += '<div style="margin:12px 0"><input id="search" placeholder="Search name / phone / IMEI / model…" value="' + esc(UI.query) + '" oninput="App.search(this.value)"></div>';
+  const list = filteredRepairs();
+  if (!list.length) h += '<div class="empty">No repairs here yet.<br>Tap <b>Add New Repair</b> to start.</div>';
+  h += list.map(repairCard).join('');
+  return h;
+}
+function repairCard(r) {
+  const bal = balanceOf(r);
+  return '<div class="card" onclick="App.openDetail(\'' + r.id + '\')">' +
+    '<div style="display:flex;justify-content:space-between;gap:8px"><div class="t">' + esc(r.brand + ' ' + r.model) + '</div><span class="chip ' + r.status + '">' + STATUS[r.status] + '</span></div>' +
+    '<div class="s">' + esc(r.customer || 'Customer') + (r.mobile ? ' • ' + esc(r.mobile) : '') + '</div>' +
+    '<div class="s">' + esc(r.issue) + '</div>' +
+    '<div style="margin-top:8px;font-size:14px">Total <span class="money">' + money(r.total) + '</span> · ' +
+    (bal > 0 ? 'Balance <span class="money bal">' + money(bal) + '</span>' : '<span class="paid money">Paid ✓</span>') +
+    (r.demo ? ' <span class="chip demo">DEMO</span>' : '') + '</div></div>';
+}
+
+/* ---------- repair form ---------- */
+function blankForm(prefill) {
+  return Object.assign({ id: null, entry_date: todayStr(), customer: '', mobile: '', brand: 'Samsung', model: '', imei_on: false, imei: '', issue: '', lock_type: 'none', lock_value: '', pattern: [], photo: '', total: '', advance: '', condition: [], warranty: 'No Warranty', technician: '', status: 'inrepair' }, prefill || {});
+}
+function modelSuggestions(brand) {
+  const set = new Set();
+  Store.all('repairs').forEach((r) => { if (!brand || r.brand === brand) set.add(r.model); });
+  return [...set].filter(Boolean).slice(0, 30);
+}
+function staffNames() {
+  const set = new Set(Store.all('staff').map((s) => s.name));
+  Store.all('repairs').forEach((r) => { if (r.technician) set.add(r.technician); });
+  return [...set].filter(Boolean);
+}
+function formHTML() {
+  const f = UI.form;
+  const cond = ['1 SIM', '2 SIM', 'Memory Card', 'On Condition', 'Dead Condition'];
+  let h = '<h2>' + (f.id ? 'Edit Repair' : 'New Repair Entry') + '</h2>';
+  h += '<label>Entry date</label><input type="date" id="f-date" value="' + esc(f.entry_date) + '">';
+  h += '<label>Customer name</label><input id="f-customer" value="' + esc(f.customer) + '" placeholder="Customer name">';
+  h += '<label>Mobile number</label><input id="f-mobile" value="' + esc(f.mobile) + '" inputmode="tel" placeholder="10-digit mobile" oninput="App.mobileChanged(this.value)">';
+  h += '<div id="repeat-hint"></div>';
+  h += '<label>Brand</label><div class="chips">' + BRANDS.map((b) => '<button type="button" class="bchip' + (f.brand === b ? ' on' : '') + '" onclick="App.pickBrand(\'' + b + '\')">' + b + '</button>').join('') + '</div>';
+  h += '<label>Model *</label><input id="f-model" list="models" value="' + esc(f.model) + '" placeholder="e.g. Galaxy A14"><datalist id="models">' + modelSuggestions(f.brand).map((m) => '<option value="' + esc(m) + '">').join('') + '</datalist>';
+  h += '<label>IMEI</label><div class="row"><button type="button" class="btn' + (f.imei_on ? ' primary' : '') + '" onclick="App.imeiToggle(true)">Have IMEI</button><button type="button" class="btn' + (!f.imei_on ? ' primary' : '') + '" onclick="App.imeiToggle(false)">No IMEI</button></div>';
+  if (f.imei_on) h += '<input id="f-imei" style="margin-top:8px" value="' + esc(f.imei) + '" inputmode="numeric" maxlength="15" placeholder="15-digit IMEI (*#06#)" oninput="App.imeiCheck(this.value)"><div class="err" id="imei-err"></div>';
+  h += '<label>Issue / Complaint *</label><input id="f-issue" value="' + esc(f.issue) + '" placeholder="e.g. Broken display / Not charging">';
+  h += '<label>Phone lock (needed for testing)</label><div class="lockgrid">' +
+    [['none', 'No Lock'], ['pin', 'PIN'], ['pattern', 'Pattern'], ['password', 'Password']].map((x) => '<button type="button" class="bchip' + (f.lock_type === x[0] ? ' on' : '') + '" onclick="App.lockType(\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</div>';
+  if (f.lock_type === 'pin') h += '<input id="f-lockval" style="margin-top:8px" value="' + esc(f.lock_value) + '" inputmode="numeric" placeholder="Enter PIN">';
+  if (f.lock_type === 'password') h += '<input id="f-lockval" style="margin-top:8px" value="' + esc(f.lock_value) + '" placeholder="Enter password">';
+  if (f.lock_type === 'pattern') {
+    h += '<div style="margin-top:10px"><div class="patwrap"><div class="patgrid" id="patgrid">' +
+      [1,2,3,4,5,6,7,8,9].map((n) => '<div class="dot' + (f.pattern.includes(n) ? ' hit' : '') + '" data-n="' + n + '">' + n + '</div>').join('') +
+      '</div></div><div style="margin-top:8px;font-size:14px">Pattern: <b id="pat-text">' + (f.pattern.join('-') || '—') + '</b> <button type="button" class="btn sm" onclick="App.patternClear()">Clear</button></div>' +
+      '<input id="f-pattern-manual" style="margin-top:8px" placeholder="Or type digits e.g. 1-4-7-8" value="' + esc(f.pattern.join('-')) + '" onchange="App.patternManual(this.value)"></div>';
+  }
+  h += '<label>Phone photo</label><input type="file" accept="image/*" capture="environment" onchange="App.photo(this)">';
+  h += '<div id="photo-preview" style="margin-top:8px">' + (f.photo ? '<img class="photo" src="' + f.photo + '">' : '') + '</div>';
+  h += '<div class="row"><div><label>Total amount (₹)</label><input id="f-total" type="number" min="0" value="' + esc(f.total) + '"></div><div><label>Advance (₹)</label><input id="f-advance" type="number" min="0" value="' + esc(f.advance) + '"></div></div>';
+  h += '<label>Phone condition checklist</label><div class="checks">' + cond.map((c) => '<label><input type="checkbox" class="f-cond" value="' + c + '"' + (f.condition.includes(c) ? ' checked' : '') + '> ' + c + '</label>').join('') + '</div>';
+  h += '<label>Service warranty</label><select id="f-warranty">' + Object.keys(WARRANTY_DAYS).map((w) => '<option' + (f.warranty === w ? ' selected' : '') + '>' + w + '</option>').join('') + '</select>';
+  h += '<label>Technician / Staff <span class="opt">(optional)</span></label><input id="f-tech" list="techs" value="' + esc(f.technician) + '" placeholder="e.g. Self"><datalist id="techs">' + staffNames().map((n) => '<option value="' + esc(n) + '">').join('') + '</datalist>';
+  h += '<label>Status</label><select id="f-status">' + Object.keys(STATUS).map((s) => '<option value="' + s + '"' + (f.status === s ? ' selected' : '') + '>' + STATUS[s] + '</option>').join('') + '</select>';
+  h += '<div class="err" id="f-err"></div>';
+  h += '<button class="bigbtn" onclick="App.saveRepair(false)">' + (f.id ? 'Save Changes' : 'Save Repair') + '</button>';
+  if (!f.id) h += '<button class="btn" style="width:100%;margin-top:10px;padding:14px" onclick="App.saveRepair(true)">+ Add Another Phone (Same Customer)</button>';
+  h += '<button class="btn" style="width:100%;margin-top:10px" onclick="App.cancelForm()">Cancel</button>';
+  return h;
+}
+function afterFormRender() {
+  App.mobileChanged(UI.form.mobile || '');
+  if (UI.form.lock_type === 'pattern') bindPattern();
+}
+function bindPattern() {
+  const grid = $('#patgrid'); if (!grid) return;
+  let drawing = false;
+  const hit = (el) => {
+    const n = +el.dataset.n;
+    if (!UI.form.pattern.includes(n)) { UI.form.pattern.push(n); el.classList.add('hit'); syncPatternText(); }
+  };
+  grid.addEventListener('pointerdown', (e) => { drawing = true; const d = e.target.closest('.dot'); if (d) hit(d); });
+  grid.addEventListener('pointermove', (e) => {
+    if (!drawing) return;
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const d = el && el.closest ? el.closest('.dot') : null;
+    if (d) hit(d);
+  });
+  window.addEventListener('pointerup', () => { drawing = false; }, { once: true });
+}
+function syncPatternText() {
+  const t = $('#pat-text'); if (t) t.textContent = UI.form.pattern.join('-') || '—';
+  const m = $('#f-pattern-manual'); if (m) m.value = UI.form.pattern.join('-');
+}
+function collectForm() {
+  const f = UI.form;
+  f.entry_date = $('#f-date').value || todayStr();
+  f.customer = $('#f-customer').value.trim();
+  f.mobile = $('#f-mobile').value.replace(/\D/g, '').slice(-10);
+  f.model = $('#f-model').value.trim();
+  f.issue = $('#f-issue').value.trim();
+  if (f.imei_on) f.imei = ($('#f-imei') || {}).value ? $('#f-imei').value.replace(/\D/g, '') : f.imei;
+  const lv = $('#f-lockval'); if (lv) f.lock_value = lv.value;
+  if (f.lock_type === 'pattern') f.lock_value = f.pattern.join('-');
+  f.total = Number($('#f-total').value || 0);
+  f.advance = Number($('#f-advance').value || 0);
+  f.condition = [...document.querySelectorAll('.f-cond:checked')].map((x) => x.value);
+  f.warranty = $('#f-warranty').value;
+  f.technician = $('#f-tech').value.trim();
+  f.status = $('#f-status').value;
+  return f;
+}
+
+/* ---------- detail ---------- */
+function detailHTML(id) {
+  const r = Store.get('repairs', id);
+  if (!r) { UI.detailId = null; return homeHTML(); }
+  const bal = balanceOf(r);
+  const till = warrantyTill(r);
+  const kv = (k, v) => '<div class="kv"><span>' + k + '</span><b>' + v + '</b></div>';
+  let h = '<button class="btn sm noprint" onclick="App.back()">← Back</button>';
+  h += '<h2 style="margin-top:10px">' + esc(r.brand + ' ' + r.model) + '</h2>';
+  h += '<span class="chip ' + r.status + '">' + STATUS[r.status] + '</span>' + (r.demo ? ' <span class="chip demo">DEMO</span>' : '');
+  if (r.photo) h += '<div style="margin:12px 0"><img class="photo" src="' + r.photo + '"></div>';
+  h += kv('Customer', esc(r.customer || '—')) + kv('Mobile', esc(r.mobile || '—')) + kv('IMEI', esc(r.imei || 'No IMEI')) +
+    kv('Issue', esc(r.issue)) + kv('Entry date', fmtDate(r.entry_date)) +
+    kv('Lock', r.lock_type === 'none' ? 'No Lock' : esc(r.lock_type.toUpperCase() + ': ' + (r.lock_value || '—'))) +
+    kv('Condition', esc((r.condition || []).join(', ') || '—')) +
+    kv('Warranty', esc(r.warranty) + (till ? ' (till ' + fmtDate(till) + ')' : '')) +
+    kv('Technician', esc(r.technician || '—')) +
+    kv('Total', money(r.total)) + kv('Paid', money(paidOf(r))) +
+    kv('Balance', bal > 0 ? '<span class="bal">' + money(bal) + '</span>' : '<span class="paid">Paid ✓</span>') +
+    kv('Created', fmtDT(r.created_at)) + kv('Ready at', fmtDT(r.ready_at)) + kv('Delivered at', fmtDT(r.delivered_at));
+  h += '<h3>Payments</h3>';
+  h += (r.payments || []).length ? '<table>' + r.payments.map((p) => '<tr><td>' + fmtDate(p.date) + '</td><td>' + esc(p.note || '') + '</td><td style="text-align:right"><b>' + money(p.amount) + '</b></td></tr>').join('') + '</table>' : '<div class="s" style="color:var(--mut)">No payments yet.</div>';
+  h += '<div class="noprint"><h3>Change status</h3><div class="row">' +
+    '<button class="btn" onclick="App.setStatus(\'' + r.id + '\',\'inrepair\')">In Repair</button>' +
+    '<button class="btn primary" onclick="App.setStatus(\'' + r.id + '\',\'ready\')">Ready</button>' +
+    '<button class="btn" onclick="App.setStatus(\'' + r.id + '\',\'delivered\')">Delivered</button></div>';
+  h += '<h3>Actions</h3><div class="row">' +
+    '<button class="btn" onclick="App.recordPayment(\'' + r.id + '\')">Record Payment</button>' +
+    '<button class="btn" onclick="App.editRepair(\'' + r.id + '\')">Edit</button></div>' +
+    '<div class="row" style="margin-top:8px">' +
+    '<button class="btn wa" onclick="App.whatsappReady(\'' + r.id + '\')">WhatsApp Ready</button>' +
+    '<button class="btn" onclick="App.openBill(\'' + r.id + '\')">Bill</button></div>' +
+    '<div class="row" style="margin-top:8px">' +
+    '<button class="btn" onclick="App.warrantyCard(\'' + r.id + '\')">Warranty Card</button>' +
+    '<button class="btn danger" onclick="App.deleteRepair(\'' + r.id + '\')">Delete</button></div></div>';
+  return h;
+}
+
+/* ---------- bill & warranty ---------- */
+function billText(r) {
+  const s = Store.state.shop || {};
+  const till = warrantyTill(r);
+  return [s.name || 'ShopBook', s.place || '', 'Phone: ' + (s.phone || ''), '----------------',
+    'Customer: ' + (r.customer || '-'), 'Mobile: ' + (r.mobile || '-'),
+    'Phone: ' + r.brand + ' ' + r.model, 'IMEI: ' + (r.imei || 'No IMEI'),
+    'Service: ' + r.issue, 'Date: ' + fmtDate(r.entry_date),
+    'Total: ' + money(r.total), 'Paid: ' + money(paidOf(r)), 'Balance: ' + money(balanceOf(r)),
+    'Warranty: ' + r.warranty + (till ? ' (till ' + fmtDate(till) + ')' : ''),
+    'Thank you!'].join('\n');
+}
+function billHTML(id) {
+  const r = Store.get('repairs', id); if (!r) { UI.billId = null; return homeHTML(); }
+  const s = Store.state.shop || {};
+  const till = warrantyTill(r);
+  const kv = (k, v) => '<div class="kv"><span>' + k + '</span><b>' + v + '</b></div>';
+  let h = '<button class="btn sm noprint" onclick="App.closeBill()">← Back</button><div style="height:10px"></div>';
+  h += '<div class="bill"><div class="bh"><div style="font-size:22px;font-weight:800">' + esc(s.name || 'ShopBook') + '</div>' +
+    '<div style="color:var(--mut);font-size:13px">' + esc([s.place, s.phone].filter(Boolean).join(' • ')) + '</div>' +
+    '<div style="font-weight:800;color:var(--green-d);margin-top:4px">SERVICE BILL</div></div>' +
+    kv('Customer', esc(r.customer || '—')) + kv('Mobile', esc(r.mobile || '—')) +
+    kv('Phone', esc(r.brand + ' ' + r.model)) + kv('IMEI', esc(r.imei || 'No IMEI')) +
+    kv('Service', esc(r.issue)) + kv('Date', fmtDate(r.entry_date)) +
+    kv('Total', money(r.total)) + kv('Paid', money(paidOf(r))) + kv('Balance', money(balanceOf(r))) +
+    kv('Warranty', esc(r.warranty) + (till ? ' (till ' + fmtDate(till) + ')' : '')) +
+    '<div style="text-align:center;color:var(--mut);font-size:12px;margin-top:12px">Thank you for choosing ' + esc(s.name || 'us') + '!<br>ShopBook by Jamsheer JR</div></div>';
+  h += '<div class="row noprint" style="margin-top:12px"><button class="btn primary" onclick="window.print()">Print Bill</button>' +
+    '<button class="btn" onclick="App.shareBill(\'' + r.id + '\')">Share Bill</button></div>';
+  return h;
+}
+function warrantyCardHTML(r) {
+  const s = Store.state.shop || {};
+  const till = warrantyTill(r);
+  return '<div class="wcard"><div style="font-size:13px;opacity:.9">DIGITAL WARRANTY CARD</div>' +
+    '<div style="font-size:24px;font-weight:800;margin:6px 0">' + esc(s.name || 'ShopBook') + '</div>' +
+    '<div style="font-size:14px;line-height:1.9">Customer: <b>' + esc(r.customer || '—') + '</b><br>Phone: <b>' + esc(r.brand + ' ' + r.model) + '</b><br>IMEI: <b>' + esc(r.imei || 'No IMEI') + '</b><br>Service: <b>' + esc(r.issue) + '</b><br>Warranty: <b>' + esc(r.warranty) + '</b>' + (till ? '<br>Valid till: <b>' + fmtDate(till) + '</b>' : '') + '</div>' +
+    '<div style="font-size:12px;opacity:.9;margin-top:10px">ShopBook by Jamsheer JR</div></div>';
+}
+function downloadWarrantyPNG(r) {
+  const s = Store.state.shop || {};
+  const till = warrantyTill(r);
+  const c = document.createElement('canvas'); c.width = 900; c.height = 560;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 900, 560); g.addColorStop(0, '#16a34a'); g.addColorStop(1, '#14532d');
+  x.fillStyle = g; x.fillRect(0, 0, 900, 560);
+  x.fillStyle = '#fff'; x.font = '700 30px sans-serif'; x.fillText('DIGITAL WARRANTY CARD', 50, 70);
+  x.font = '800 54px sans-serif'; x.fillText(s.name || 'ShopBook', 50, 140);
+  x.font = '32px sans-serif';
+  const lines = ['Customer: ' + (r.customer || '-'), 'Phone: ' + r.brand + ' ' + r.model, 'IMEI: ' + (r.imei || 'No IMEI'), 'Service: ' + r.issue, 'Warranty: ' + r.warranty, till ? 'Valid till: ' + fmtDate(till) : ''];
+  lines.forEach((l, i) => x.fillText(l, 50, 220 + i * 52));
+  x.font = '24px sans-serif'; x.fillText('ShopBook by Jamsheer JR', 50, 520);
+  const a = document.createElement('a'); a.download = 'warranty-' + (r.model || 'card').replace(/\W+/g, '-') + '.png'; a.href = c.toDataURL('image/png'); a.click();
+}
+
+/* ---------- reports ---------- */
+function paymentsIn(from, to) {
+  const out = [];
+  Store.all('repairs').forEach((r) => (r.payments || []).forEach((p) => { if (p.date >= from && p.date <= to) out.push({ r, p }); }));
+  return out;
+}
+function reportsHTML() {
+  const day = UI.reportDay, mon = UI.reportMonth;
+  const dPay = paymentsIn(day, day);
+  const mPay = paymentsIn(mon + '-01', mon + '-31');
+  const sum = (a) => a.reduce((s, x) => s + Number(x.p.amount || 0), 0);
+  const cb = Store.all('cashbook');
+  const cbIn = (from, to) => cb.filter((x) => x.date >= from && x.date <= to && x.type === 'in').reduce((s, x) => s + Number(x.amount || 0), 0);
+  const cbOut = (from, to) => cb.filter((x) => x.date >= from && x.date <= to && x.type === 'out').reduce((s, x) => s + Number(x.amount || 0), 0);
+  const repairs = Store.all('repairs');
+  const pendingBal = repairs.filter((r) => r.status !== 'delivered').reduce((s, r) => s + balanceOf(r), 0);
+  const stat = (n, l) => '<div class="stat"><div class="n">' + n + '</div><div class="l">' + l + '</div></div>';
+  let h = '<h2>Reports</h2>';
+  h += '<label>Day</label><input type="date" value="' + day + '" onchange="App.reportDay(this.value)">';
+  h += '<div class="statgrid" style="margin-top:10px">' + stat(money(sum(dPay)), 'Repair collections') + stat(dPay.length, 'Payments') + stat(money(cbIn(day, day)), 'Cashbook in') + stat(money(cbOut(day, day)), 'Cashbook out / expenses') + '</div>';
+  h += '<h3>Day collections</h3>' + (dPay.length ? '<table>' + dPay.map((x) => '<tr><td>' + esc(x.r.customer || '') + '<br><span style="color:var(--mut)">' + esc(x.r.brand + ' ' + x.r.model) + '</span></td><td>' + esc(x.p.note || '') + '</td><td style="text-align:right"><b>' + money(x.p.amount) + '</b></td></tr>').join('') + '</table>' : '<div class="empty">No collections this day.</div>');
+  h += '<label>Month</label><input type="month" value="' + mon + '" onchange="App.reportMonth(this.value)">';
+  const mIn = sum(mPay) + cbIn(mon + '-01', mon + '-31'), mOut = cbOut(mon + '-01', mon + '-31');
+  h += '<div class="statgrid" style="margin-top:10px">' + stat(money(sum(mPay)), 'Repair collections (month)') + stat(money(mIn), 'Total in') + stat(money(mOut), 'Expenses (month)') + stat(money(mIn - mOut), 'Net (in − out)') + stat(money(pendingBal), 'Pending balance (open repairs)') + stat(repairs.filter((r) => r.status === 'ready').length, 'Ready to deliver') + '</div>';
+  h += '<h3>Technician-wise (month collections)</h3>';
+  const tech = {};
+  mPay.forEach((x) => { const t = x.r.technician || 'Unassigned'; tech[t] = (tech[t] || 0) + Number(x.p.amount || 0); });
+  h += Object.keys(tech).length ? '<table>' + Object.entries(tech).map((e) => '<tr><td>' + esc(e[0]) + '</td><td style="text-align:right"><b>' + money(e[1]) + '</b></td></tr>').join('') + '</table>' : '<div class="empty">No data this month.</div>';
+  return h;
+}
+
+/* ---------- more: khata / cashbook / staff / settings ---------- */
+function moreHTML() {
+  const khata = Store.all('khata');
+  const khataBal = (k) => Number(k.amount || 0) - (k.payments || []).reduce((s, p) => s + Number(p.amount || 0), 0);
+  const cb = Store.all('cashbook');
+  const cbBal = cb.reduce((s, x) => s + (x.type === 'in' ? Number(x.amount || 0) : -Number(x.amount || 0)), 0);
+  const staff = Store.all('staff');
+  let h = '<h2>More</h2>';
+  h += '<h3>Khata (customer credit)</h3><button class="btn primary" onclick="App.addKhata()">+ Add Khata</button>';
+  h += khata.length ? khata.map((k) => '<div class="card" style="cursor:default"><div class="t">' + esc(k.customer) + '</div><div class="s">' + esc(k.note || '') + '</div><div style="margin-top:6px">Credit ' + money(k.amount) + ' · Balance <b class="bal">' + money(khataBal(k)) + '</b></div><div class="row" style="margin-top:8px"><button class="btn sm" onclick="App.payKhata(\'' + k.id + '\')">Record Payment</button><button class="btn sm danger" onclick="App.delKhata(\'' + k.id + '\')">Delete</button></div></div>').join('') : '<div class="empty">No khata entries.</div>';
+  h += '<h3>Cashbook · Balance ' + money(cbBal) + '</h3><div class="row"><button class="btn primary" onclick="App.addCash(\'in\')">+ Cash In</button><button class="btn warn" onclick="App.addCash(\'out\')">− Cash Out / Expense</button></div>';
+  h += cb.length ? '<table style="margin-top:10px">' + cb.slice(0, 30).map((x) => '<tr><td>' + fmtDate(x.date) + '</td><td>' + esc(x.note || '') + '</td><td style="text-align:right"><b style="color:' + (x.type === 'in' ? 'var(--green-d)' : 'var(--red)') + '">' + (x.type === 'in' ? '+' : '−') + money(x.amount) + '</b></td><td><button class="btn sm danger" onclick="App.delCash(\'' + x.id + '\')">✕</button></td></tr>').join('') + '</table>' : '<div class="empty">No cashbook entries.</div>';
+  h += '<h3>Staff</h3><button class="btn primary" onclick="App.addStaff()">+ Add Staff</button>';
+  h += staff.length ? staff.map((s) => '<div class="card" style="cursor:default"><div class="t">' + esc(s.name) + '</div><div class="s">' + esc(s.role || '') + ' · ' + esc(s.wage_type || '') + ' ' + money(s.wage || 0) + '</div><div class="row" style="margin-top:8px"><button class="btn sm" onclick="App.markAttendance(\'' + s.id + '\')">Mark Today</button><button class="btn sm" onclick="App.staffAdvance(\'' + s.id + '\')">Advance</button><button class="btn sm danger" onclick="App.delStaff(\'' + s.id + '\')">Delete</button></div><div class="s" style="margin-top:6px">' + staffSummary(s) + '</div></div>').join('') : '<div class="empty">No staff yet. Full Wage Book module comes in the next batch.</div>';
+  h += '<h3>Settings &amp; Backup</h3><div class="row"><button class="btn" onclick="App.editShop()">Edit Shop Details</button><button class="btn" onclick="App.exportBackup()">Export Backup</button></div>' +
+    '<div class="row" style="margin-top:8px"><label class="btn" style="text-align:center;margin:0">Import Backup<input type="file" accept=".json,application/json" style="display:none" onchange="App.importBackup(this)"></label>' +
+    '<button class="btn danger" onclick="App.deleteDemo()">Delete Demo Data</button></div>' +
+    '<p style="color:var(--mut);font-size:13px;margin-top:14px">ShopBook by Jamsheer JR · Batch 1<br>Data is stored on this device and is sync-ready for cloud backup.</p>';
+  return h;
+}
+function staffSummary(s) {
+  const att = s.attendance || {};
+  const mon = todayStr().slice(0, 7);
+  const days = Object.keys(att).filter((d) => d.startsWith(mon));
+  const present = days.filter((d) => att[d] === 'present').length;
+  const half = days.filter((d) => att[d] === 'half').length;
+  const leave = days.filter((d) => att[d] === 'leave').length;
+  const adv = (s.advances || []).reduce((a, x) => a + Number(x.amount || 0), 0);
+  let wage = 0;
+  if (s.wage_type === 'daily') wage = Number(s.wage || 0) * (present + half * 0.5);
+  else if (s.wage_type === 'monthly') wage = Number(s.wage || 0);
+  return 'This month: ' + present + ' present · ' + half + ' half · ' + leave + ' leave · Wage ' + money(wage) + ' · Advance ' + money(adv) + ' · Payable <b>' + money(Math.max(0, wage - adv)) + '</b>';
+}
+
+/* ---------- modal helpers ---------- */
+function openModal(html) { $('#modal-root').innerHTML = '<div class="modal-bg" onclick="if(event.target===this)App.closeModal()"><div class="modal">' + html + '</div></div>'; }
+function closeModal() { $('#modal-root').innerHTML = ''; }
+
+/* ---------- App actions ---------- */
+const App = {
+  tab(t) { UI.tab = t; UI.detailId = null; UI.form = null; UI.billId = null; render(); },
+  filter(f) { UI.filter = f; render(); },
+  search(v) { UI.query = v; const el = $('#search'); const pos = el ? el.selectionStart : 0; render(); const n = $('#search'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } },
+  back() { UI.detailId = null; render(); },
+  closeModal,
+  saveSetup() {
+    const name = $('#su-name').value.trim();
+    if (!name) { $('#su-err').textContent = 'Shop name is required.'; return; }
+    Store.setShop({ name, place: $('#su-place').value.trim(), phone: $('#su-phone').value.replace(/\D/g, '').slice(-10), upi: $('#su-upi').value.trim(), review: $('#su-review').value.trim(), insta: $('#su-insta').value.trim() });
+    toast('Shop saved'); render();
+  },
+  editShop() {
+    const s = Store.state.shop || {};
+    openModal('<h2>Edit Shop Details</h2>' +
+      '<label>Shop name</label><input id="es-name" value="' + esc(s.name || '') + '">' +
+      '<label>Place</label><input id="es-place" value="' + esc(s.place || '') + '">' +
+      '<label>Phone</label><input id="es-phone" value="' + esc(s.phone || '') + '">' +
+      '<label>UPI ID</label><input id="es-upi" value="' + esc(s.upi || '') + '">' +
+      '<label>Google review link</label><input id="es-review" value="' + esc(s.review || '') + '">' +
+      '<label>Instagram link</label><input id="es-insta" value="' + esc(s.insta || '') + '">' +
+      '<div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.saveShopEdit()">Save</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>');
+  },
+  saveShopEdit() {
+    Store.setShop({ name: $('#es-name').value.trim(), place: $('#es-place').value.trim(), phone: $('#es-phone').value.replace(/\D/g, '').slice(-10), upi: $('#es-upi').value.trim(), review: $('#es-review').value.trim(), insta: $('#es-insta').value.trim() });
+    closeModal(); toast('Shop updated'); render();
+  },
+  /* repairs */
+  newRepair() { UI.form = blankForm(); UI.detailId = null; render(); },
+  editRepair(id) {
+    const r = Store.get('repairs', id); if (!r) return;
+    UI.form = blankForm({ id: r.id, entry_date: r.entry_date, customer: r.customer, mobile: r.mobile, brand: r.brand, model: r.model, imei_on: !!r.imei, imei: r.imei || '', issue: r.issue, lock_type: r.lock_type || 'none', lock_value: r.lock_value || '', pattern: (r.lock_type === 'pattern' && r.lock_value) ? r.lock_value.split('-').map(Number).filter(Boolean) : [], photo: r.photo || '', total: r.total, advance: '', condition: r.condition || [], warranty: r.warranty, technician: r.technician || '', status: r.status });
+    UI.detailId = null; render();
+  },
+  cancelForm() { UI.form = null; render(); },
+  pickBrand(b) { collectForm(); UI.form.brand = b; render(); },
+  imeiToggle(on) { collectForm(); UI.form.imei_on = on; render(); },
+  imeiCheck(v) { const e = $('#imei-err'); if (!e) return; const d = v.replace(/\D/g, ''); e.textContent = d.length === 15 ? (luhnOk(d) ? '' : 'Invalid IMEI (check digits)') : (d.length ? d.length + '/15 digits' : ''); e.style.color = d.length === 15 && luhnOk(d) ? 'var(--green-d)' : 'var(--red)'; if (d.length === 15 && luhnOk(d)) e.textContent = 'IMEI looks valid ✓'; },
+  lockType(t) { collectForm(); UI.form.lock_type = t; render(); },
+  patternClear() { UI.form.pattern = []; render(); },
+  patternManual(v) { UI.form.pattern = v.replace(/[^\d]/g, '').split('').map(Number).filter((n) => n >= 1 && n <= 9); render(); },
+  mobileChanged(v) {
+    const box = $('#repeat-hint'); if (!box) return;
+    const m = String(v || '').replace(/\D/g, '').slice(-10);
+    if (m.length < 10) { box.innerHTML = ''; return; }
+    const prev = Store.all('repairs').filter((r) => r.mobile === m && r.id !== UI.form.id);
+    box.innerHTML = prev.length ? '<div class="hint">Repeat customer — ' + prev.length + ' previous repair' + (prev.length > 1 ? 's' : '') + ' (' + esc(prev[0].customer || '') + ')</div>' : '';
+  },
+  photo(input) {
+    const file = input.files && input.files[0]; if (!file) return;
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 800 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      UI.form.photo = c.toDataURL('image/jpeg', 0.82);
+      const p = $('#photo-preview'); if (p) p.innerHTML = '<img class="photo" src="' + UI.form.photo + '">';
+      URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(file);
+  },
+  saveRepair(another) {
+    const f = collectForm();
+    const err = $('#f-err');
+    if (!f.model) { err.textContent = 'Model is required.'; return; }
+    if (!f.issue) { err.textContent = 'Issue / complaint is required.'; return; }
+    if (f.imei_on && f.imei && !luhnOk(f.imei)) { err.textContent = 'IMEI is invalid — enter 15 correct digits or choose No IMEI.'; return; }
+    const existing = f.id ? Store.get('repairs', f.id) : null;
+    const rec = existing || { id: uid(), created_at: nowISO(), deleted: false, demo: false, payments: [], ready_at: null, delivered_at: null };
+    Object.assign(rec, { entry_date: f.entry_date, customer: f.customer, mobile: f.mobile, brand: f.brand, model: f.model, imei: f.imei_on ? f.imei : '', issue: f.issue, lock_type: f.lock_type, lock_value: f.lock_type === 'none' ? '' : f.lock_value, photo: f.photo, total: f.total, condition: f.condition, warranty: f.warranty, technician: f.technician, status: f.status });
+    if (rec.status === 'ready' && !rec.ready_at) rec.ready_at = nowISO();
+    if (rec.status === 'delivered' && !rec.delivered_at) rec.delivered_at = nowISO();
+    if (!existing && f.advance > 0) rec.payments = [{ id: uid(), amount: f.advance, date: f.entry_date, note: 'Advance', created_at: nowISO() }];
+    Store.upsert('repairs', rec);
+    toast(existing ? 'Repair updated' : 'Repair saved');
+    if (another) { UI.form = blankForm({ customer: f.customer, mobile: f.mobile, entry_date: f.entry_date }); render(); }
+    else { UI.form = null; UI.detailId = rec.id; render(); }
+  },
+  openDetail(id) { UI.detailId = id; render(); },
+  setStatus(id, status) {
+    const r = Store.get('repairs', id); if (!r) return;
+    if (status === 'delivered') {
+      const bal = balanceOf(r);
+      openModal('<h2>Deliver Phone</h2><p>Balance: <b>' + money(bal) + '</b></p><label>Amount collected now (₹)</label><input id="dl-amt" type="number" min="0" value="' + bal + '"><div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.confirmDeliver(\'' + id + '\')">Deliver</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>');
+      return;
+    }
+    r.status = status;
+    if (status === 'ready' && !r.ready_at) r.ready_at = nowISO();
+    Store.upsert('repairs', r); toast('Status: ' + STATUS[status]); render();
+  },
+  confirmDeliver(id) {
+    const r = Store.get('repairs', id); if (!r) return;
+    const amt = Number($('#dl-amt').value || 0);
+    if (amt > 0) r.payments.push({ id: uid(), amount: amt, date: todayStr(), note: 'Delivery payment', created_at: nowISO() });
+    r.status = 'delivered'; r.delivered_at = nowISO(); if (!r.ready_at) r.ready_at = nowISO();
+    Store.upsert('repairs', r); closeModal(); toast('Delivered ✓'); render();
+  },
+  recordPayment(id) {
+    const r = Store.get('repairs', id); if (!r) return;
+    openModal('<h2>Record Payment</h2><p>Balance: <b>' + money(balanceOf(r)) + '</b></p><label>Amount (₹)</label><input id="pay-amt" type="number" min="0" value="' + balanceOf(r) + '"><label>Date</label><input id="pay-date" type="date" value="' + todayStr() + '"><label>Note</label><input id="pay-note" placeholder="e.g. Balance / Advance"><div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.savePayment(\'' + id + '\')">Save Payment</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>');
+  },
+  savePayment(id) {
+    const r = Store.get('repairs', id); if (!r) return;
+    const amt = Number($('#pay-amt').value || 0);
+    if (amt <= 0) { toast('Enter an amount'); return; }
+    r.payments.push({ id: uid(), amount: amt, date: $('#pay-date').value || todayStr(), note: $('#pay-note').value.trim() || 'Payment', created_at: nowISO() });
+    Store.upsert('repairs', r); closeModal(); toast('Payment saved'); render();
+  },
+  deleteRepair(id) { if (confirm('Delete this repair?')) { Store.softDelete('repairs', id); UI.detailId = null; toast('Deleted'); render(); } },
+  whatsappReady(id) {
+    const r = Store.get('repairs', id); if (!r) return;
+    const s = Store.state.shop || {};
+    const bal = balanceOf(r);
+    const lines = ['Hello ' + (r.customer || '') + ', your ' + r.brand + ' ' + r.model + ' is ready for pickup at ' + (s.name || 'our shop') + '.',
+      bal > 0 ? 'Balance to pay: ' + money(bal) : 'Payment completed. Thank you!',
+      s.upi ? 'UPI: ' + s.upi : '', s.review ? 'Please review us: ' + s.review : '', s.insta ? 'Follow us: ' + s.insta : ''].filter(Boolean);
+    const num = (r.mobile || '').replace(/\D/g, '');
+    const url = 'https://wa.me/' + (num.length === 10 ? '91' + num : num) + '?text=' + encodeURIComponent(lines.join('\n'));
+    window.open(url, '_blank');
+  },
+  openBill(id) { UI.billId = id; UI.detailId = null; render(); },
+  closeBill() { const id = UI.billId; UI.billId = null; UI.detailId = id; render(); },
+  async shareBill(id) {
+    const r = Store.get('repairs', id); if (!r) return;
+    const text = billText(r);
+    try { if (navigator.share) { await navigator.share({ title: 'Service Bill', text }); return; } throw 0; }
+    catch (e) { try { await navigator.clipboard.writeText(text); toast('Bill copied'); } catch (e2) { toast('Share not available'); } }
+  },
+  warrantyCard(id) {
+    const r = Store.get('repairs', id); if (!r) return;
+    openModal('<h2>Warranty Card</h2>' + warrantyCardHTML(r) + '<div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.downloadWarranty(\'' + id + '\')">Download Image</button><button class="btn" onclick="App.closeModal()">Close</button></div>');
+  },
+  downloadWarranty(id) { const r = Store.get('repairs', id); if (r) downloadWarrantyPNG(r); },
+  /* reports */
+  reportDay(v) { UI.reportDay = v; render(); },
+  reportMonth(v) { UI.reportMonth = v; render(); },
+  /* khata */
+  addKhata() { openModal('<h2>Add Khata</h2><label>Customer</label><input id="k-name"><label>Mobile</label><input id="k-mobile" inputmode="tel"><label>Credit amount (₹)</label><input id="k-amt" type="number" min="0"><label>Note</label><input id="k-note"><div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.saveKhata()">Save</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>'); },
+  saveKhata() { const n = $('#k-name').value.trim(); if (!n) { toast('Customer name needed'); return; } Store.upsert('khata', { id: uid(), created_at: nowISO(), deleted: false, customer: n, mobile: $('#k-mobile').value.replace(/\D/g, '').slice(-10), amount: Number($('#k-amt').value || 0), note: $('#k-note').value.trim(), date: todayStr(), payments: [] }); closeModal(); toast('Khata saved'); render(); },
+  payKhata(id) { openModal('<h2>Khata Payment</h2><label>Amount (₹)</label><input id="kp-amt" type="number" min="0"><div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.saveKhataPay(\'' + id + '\')">Save</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>'); },
+  saveKhataPay(id) { const k = Store.get('khata', id); if (!k) return; const a = Number($('#kp-amt').value || 0); if (a <= 0) { toast('Enter amount'); return; } k.payments.push({ id: uid(), amount: a, date: todayStr(), created_at: nowISO() }); Store.upsert('khata', k); closeModal(); toast('Payment saved'); render(); },
+  delKhata(id) { if (confirm('Delete this khata entry?')) { Store.softDelete('khata', id); render(); } },
+  /* cashbook */
+  addCash(type) { openModal('<h2>' + (type === 'in' ? 'Cash In' : 'Cash Out / Expense') + '</h2><label>Amount (₹)</label><input id="c-amt" type="number" min="0"><label>Date</label><input id="c-date" type="date" value="' + todayStr() + '"><label>Note</label><input id="c-note" placeholder="e.g. Spare parts / Rent"><div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.saveCash(\'' + type + '\')">Save</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>'); },
+  saveCash(type) { const a = Number($('#c-amt').value || 0); if (a <= 0) { toast('Enter amount'); return; } Store.upsert('cashbook', { id: uid(), created_at: nowISO(), deleted: false, type, amount: a, date: $('#c-date').value || todayStr(), note: $('#c-note').value.trim() }); closeModal(); toast('Saved'); render(); },
+  delCash(id) { if (confirm('Delete this entry?')) { Store.softDelete('cashbook', id); render(); } },
+  /* staff (basic in Batch 1; advanced Wage Book next batch) */
+  addStaff() { openModal('<h2>Add Staff</h2><label>Name</label><input id="st-name"><label>Role</label><input id="st-role" placeholder="Technician / Helper"><label>Wage type</label><select id="st-type"><option value="daily">Daily wage</option><option value="monthly">Monthly salary</option><option value="commission">Per-job commission</option></select><label>Wage amount (₹)</label><input id="st-wage" type="number" min="0"><div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.saveStaff()">Save</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>'); },
+  saveStaff() { const n = $('#st-name').value.trim(); if (!n) { toast('Name needed'); return; } Store.upsert('staff', { id: uid(), created_at: nowISO(), deleted: false, name: n, role: $('#st-role').value.trim(), wage_type: $('#st-type').value, wage: Number($('#st-wage').value || 0), attendance: {}, advances: [] }); closeModal(); toast('Staff saved'); render(); },
+  markAttendance(id) { openModal('<h2>Mark Today</h2><div class="row"><button class="btn primary" onclick="App.saveAtt(\'' + id + '\',\'present\')">Present</button><button class="btn" onclick="App.saveAtt(\'' + id + '\',\'half\')">Half Day</button></div><div class="row" style="margin-top:8px"><button class="btn warn" onclick="App.saveAtt(\'' + id + '\',\'leave\')">Leave</button><button class="btn danger" onclick="App.saveAtt(\'' + id + '\',\'absent\')">Absent</button></div>'); },
+  saveAtt(id, v) { const s = Store.get('staff', id); if (!s) return; s.attendance = s.attendance || {}; s.attendance[todayStr()] = v; Store.upsert('staff', s); closeModal(); toast('Marked ' + v); render(); },
+  staffAdvance(id) { openModal('<h2>Staff Advance</h2><label>Amount (₹)</label><input id="sa-amt" type="number" min="0"><div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.saveAdvance(\'' + id + '\')">Save</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>'); },
+  saveAdvance(id) { const s = Store.get('staff', id); if (!s) return; const a = Number($('#sa-amt').value || 0); if (a <= 0) { toast('Enter amount'); return; } s.advances = s.advances || []; s.advances.push({ id: uid(), amount: a, date: todayStr(), created_at: nowISO() }); Store.upsert('staff', s); closeModal(); toast('Advance saved'); render(); },
+  delStaff(id) { if (confirm('Delete this staff member?')) { Store.softDelete('staff', id); render(); } },
+  /* backup */
+  exportBackup() {
+    const blob = new Blob([Store.exportJSON()], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'shopbook-backup-' + todayStr() + '.json'; a.click(); URL.revokeObjectURL(a.href); toast('Backup downloaded');
+  },
+  importBackup(input) {
+    const f = input.files && input.files[0]; if (!f) return;
+    f.text().then((t) => { try { Store.importJSON(t); toast('Backup restored'); UI.detailId = null; UI.form = null; render(); } catch (e) { toast('Invalid backup file'); } });
+  },
+  deleteDemo() {
+    if (!confirm('Delete all demo data?')) return;
+    ['repairs', 'khata', 'cashbook', 'staff'].forEach((c) => (Store.state[c] || []).forEach((r) => { if (r.demo) { r.deleted = true; r.updated_at = nowISO(); } }));
+    Store.save(); toast('Demo data deleted'); render();
+  }
+};
+window.App = App;
+render();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
