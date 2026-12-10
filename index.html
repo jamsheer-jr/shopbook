@@ -3,76 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#16a34a">
+<meta name="theme-color" content="#0b1e4b">
 <title>ShopBook by Jamsheer JR</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-:root{--green:#16a34a;--green-d:#15803d;--green-l:#dcfce7;--green-xl:#f0fdf4;--ink:#14231a;--mut:#64748b;--line:#e2e8f0;--amber:#d97706;--red:#dc2626;--blue:#2563eb;--r:16px}
+:root{--navy:#0b1e4b;--navy2:#123a8f;--green:#16a34a;--green-d:#15803d;--green-l:#dcfce7;--green-xl:#f0fdf4;--gold:#f59e0b;--gold-l:#fef3c7;--ink:#0f1f38;--mut:#64748b;--line:#e2e8f0;--amber:#d97706;--red:#dc2626;--blue:#2563eb;--r:18px;--shadow:0 6px 20px rgba(11,30,75,.08),0 2px 6px rgba(11,30,75,.05)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f7f5;color:var(--ink)}
-#app{max-width:480px;margin:0 auto;min-height:100vh;background:#fff;box-shadow:0 0 24px rgba(0,0,0,.06);display:flex;flex-direction:column}
-header.top{padding:16px 16px 10px;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff}
-header.top .shop{font-size:22px;font-weight:800;line-height:1.15}
-header.top .sub{font-size:13px;opacity:.92;margin-top:2px}
-header.top .brand{font-size:11px;opacity:.85;margin-top:6px;letter-spacing:.4px}
-main{flex:1;padding:14px 14px 96px}
-h2{font-size:19px;margin:4px 0 12px}h3{font-size:15px;margin:18px 0 8px}
-.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.counter{border:2px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;cursor:pointer;background:#fff}
-.counter.on{border-color:var(--green);background:var(--green-xl)}
-.counter .n{font-size:22px;font-weight:800}.counter .l{font-size:11px;color:var(--mut)}
-.bigbtn{display:block;width:100%;padding:16px;border:0;border-radius:16px;background:var(--green);color:#fff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(22,163,74,.3)}
-.btn{display:inline-block;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer;font-size:14px;color:var(--ink)}
-.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#e9eef5;color:var(--ink)}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:#f6f8fb;box-shadow:0 0 32px rgba(11,30,75,.14);display:flex;flex-direction:column}
+header.top{padding:18px 16px 14px;color:#fff;background:radial-gradient(420px 180px at 85% -40px,rgba(245,158,11,.35),transparent 60%),linear-gradient(135deg,var(--navy),var(--navy2))}
+header.top .shop{font-size:24px;font-weight:800;line-height:1.15;letter-spacing:.2px}
+header.top .sub{font-size:13px;color:#c7d7f5;margin-top:3px}
+header.top .brand{font-size:11px;color:#fbbf24;margin-top:7px;letter-spacing:1.2px;font-weight:700}
+main{flex:1;padding:14px 14px 110px}
+h2{font-size:20px;font-weight:800;margin:4px 0 12px;color:var(--navy)}h3{font-size:15px;font-weight:800;margin:20px 0 8px;color:var(--navy)}
+.hero{background:radial-gradient(360px 160px at 90% -30px,rgba(245,158,11,.4),transparent 60%),linear-gradient(135deg,var(--navy),var(--navy2));border-radius:20px;padding:16px 14px 14px;color:#fff;box-shadow:0 12px 28px rgba(11,30,75,.28);margin-bottom:14px;animation:fadeUp .5s both}
+.hero-h{font-size:17px;font-weight:800}
+.hero-s{font-size:12px;color:#c7d7f5;margin:2px 0 12px}
+.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.counter{border:1.5px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 4px;text-align:center;cursor:pointer;background:rgba(255,255,255,.10);color:#fff;transition:transform .12s,background .15s,border-color .15s}
+.counter:active{transform:scale(.96)}
+.counter.on{background:rgba(22,163,74,.38);border-color:#4ade80}
+.counter .n{font-size:26px;font-weight:800;line-height:1.1}
+.counter .l{font-size:11px;color:#c7d7f5;font-weight:600}
+.bigbtn{position:relative;overflow:hidden;display:block;width:100%;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,#22c55e,var(--green-d));color:#fff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(22,163,74,.35);transition:transform .12s}
+.bigbtn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shimmer 2.8s ease-in-out infinite}
+.bigbtn:active{transform:scale(.98)}
+.fab{position:fixed;bottom:96px;right:max(18px,calc(50% - 222px));width:60px;height:60px;border-radius:50%;border:0;background:linear-gradient(135deg,#22c55e,var(--green-d));color:#fff;font-size:32px;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 12px 26px rgba(22,163,74,.45);z-index:30;animation:fabIn .45s cubic-bezier(.2,1.4,.4,1) both;transition:transform .12s}
+.fab:active{transform:scale(.93)}
+.btn{display:inline-block;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer;font-size:14px;color:var(--ink);box-shadow:0 2px 6px rgba(11,30,75,.05);transition:transform .12s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,#22c55e,var(--green-d));color:#fff;border-color:var(--green-d)}
 .btn.warn{background:#fff7ed;border-color:#fed7aa;color:var(--amber)}
 .btn.danger{background:#fef2f2;border-color:#fecaca;color:var(--red)}
 .btn.wa{background:#25d366;color:#fff;border-color:#25d366}
 .btn.sm{padding:7px 10px;font-size:13px;border-radius:10px}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
-input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--green-l);border-color:var(--green)}
-label{font-size:13px;font-weight:700;display:block;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #dbe4f0;border-radius:14px;font-size:15px;background:#fbfdff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--green-l)}
+label{font-size:13px;font-weight:700;display:block;margin:14px 0 6px;color:var(--navy)}
 label .opt{color:var(--mut);font-weight:400}
 .err{color:var(--red);font-size:13px;margin-top:4px;min-height:16px}
-.hint{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:8px}
-.card{border:1.5px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px;background:#fff;cursor:pointer}
-.card:active{background:var(--green-xl)}
-.card .t{font-weight:800;font-size:16px}.card .s{color:var(--mut);font-size:13px;margin-top:2px}
+.hint{background:var(--gold-l);border:1px solid #fcd34d;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:8px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px;background:#fff;cursor:pointer;box-shadow:var(--shadow);animation:fadeUp .5s both;transition:transform .12s,background .15s}
+.card:active{transform:scale(.99);background:var(--green-xl)}
+.card .t{font-weight:800;font-size:16px;color:var(--navy)}.card .s{color:var(--mut);font-size:13px;margin-top:2px}
 .chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800}
-.chip.inrepair{background:#fef3c7;color:#92400e}.chip.ready{background:var(--green-l);color:var(--green-d)}.chip.delivered{background:#e0e7ff;color:#3730a3}
+.chip.inrepair{background:var(--gold-l);color:#92400e}.chip.ready{background:var(--green-l);color:var(--green-d)}.chip.delivered{background:#e0e7ff;color:#3730a3}
 .chip.demo{background:#f1f5f9;color:var(--mut)}
 .money{font-weight:800}.bal{color:var(--red)}.paid{color:var(--green-d)}
-nav.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1.5px solid var(--line);display:flex;z-index:20}
-nav.bottom button{flex:1;padding:12px 4px 14px;background:none;border:0;font-size:13px;font-weight:700;color:var(--mut);cursor:pointer}
+nav.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(255,255,255,.94);border-top:1px solid var(--line);display:flex;z-index:20;box-shadow:0 -4px 18px rgba(11,30,75,.07)}
+nav.bottom button{flex:1;padding:12px 4px 14px;background:none;border:0;font-size:13px;font-weight:700;color:var(--mut);cursor:pointer;transition:transform .12s,color .15s}
+nav.bottom button:active{transform:scale(.95)}
 nav.bottom button.on{color:var(--green-d)}
-nav.bottom .ic{display:block;font-size:20px;margin-bottom:2px}
+nav.bottom button.on .ic{transform:scale(1.15)}
+nav.bottom .ic{display:block;font-size:20px;margin-bottom:2px;transition:transform .15s}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.bchip{padding:8px 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:14px;font-weight:600}
-.bchip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.bchip{padding:8px 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:14px;font-weight:600;transition:transform .12s}
+.bchip:active{transform:scale(.95)}
+.bchip.on{background:linear-gradient(135deg,#22c55e,var(--green-d));color:#fff;border-color:var(--green-d)}
 .lockgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .lockgrid .bchip{text-align:center}
 .checks{display:flex;gap:6px;flex-wrap:wrap}
-.checks label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:8px 12px;margin:0;font-weight:600;cursor:pointer}
+.checks label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:8px 12px;margin:0;font-weight:600;cursor:pointer;background:#fff}
 .checks input{width:auto}
-.patwrap{background:#0f172a;border-radius:16px;padding:14px;display:inline-block}
+.patwrap{background:linear-gradient(160deg,#0b1e4b,#1e293b);border-radius:18px;padding:16px;display:inline-block;box-shadow:var(--shadow)}
 .patgrid{display:grid;grid-template-columns:repeat(3,56px);gap:14px;touch-action:none;user-select:none}
-.dot{width:56px;height:56px;border-radius:50%;border:2px solid #475569;color:#e2e8f0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;background:#1e293b}
-.dot.hit{background:var(--green);border-color:#4ade80;color:#fff}
+.dot{width:56px;height:56px;border-radius:50%;border:2px solid #475569;color:#e2e8f0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;background:#1e293b;transition:transform .12s}
+.dot.hit{background:var(--green);border-color:#4ade80;color:#fff;animation:pop .25s both}
 .kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
 .kv b{text-align:right}
-.photo{max-width:100%;border-radius:12px;border:1.5px solid var(--line)}
+.photo{max-width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
 .empty{text-align:center;color:var(--mut);padding:36px 10px}
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center}
-.modal{background:#fff;width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px}
-.bill{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:18px}
+.modal-bg{position:fixed;inset:0;background:rgba(11,30,75,.5);z-index:40;display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .2s both}
+.modal{background:#fff;width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px;animation:modalIn .38s cubic-bezier(.2,1.35,.4,1) both;box-shadow:0 -10px 36px rgba(11,30,75,.3)}
+.bill{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
 .bill .bh{text-align:center;border-bottom:2px solid var(--green);padding-bottom:10px;margin-bottom:10px}
-.wcard{border-radius:18px;padding:20px;color:#fff;background:linear-gradient(135deg,#16a34a,#14532d)}
-.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#14231a;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.wcard{border-radius:18px;padding:20px;color:#fff;background:radial-gradient(300px 140px at 90% -20px,rgba(245,158,11,.45),transparent 60%),linear-gradient(135deg,var(--navy),#14532d);box-shadow:0 12px 28px rgba(11,30,75,.3);border-bottom:4px solid var(--gold)}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px 11px 12px;border-radius:999px;font-size:14px;font-weight:700;z-index:60;box-shadow:0 10px 26px rgba(11,30,75,.35);display:flex;align-items:center;gap:9px;animation:toastIn .3s cubic-bezier(.2,1.4,.4,1) both;max-width:92vw}
+.toast.err{background:#991b1b}
+.tcheck{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:14px;font-weight:800;flex:none;animation:checkPop .35s cubic-bezier(.2,1.6,.4,1) both}
+.toast.err .tcheck{background:#f59e0b;color:#7c2d12}
 .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat{border:1.5px solid var(--line);border-radius:14px;padding:12px}.stat .n{font-size:20px;font-weight:800}.stat .l{font-size:12px;color:var(--mut)}
+.stat{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff;box-shadow:var(--shadow);animation:fadeUp .5s both}.stat .n{font-size:22px;font-weight:800;color:var(--navy)}.stat .l{font-size:12px;color:var(--mut)}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
-@media print{body{background:#fff}#app{box-shadow:none;max-width:none}header.top,nav.bottom,.noprint{display:none!important}main{padding:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes modalIn{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,14px) scale(.92)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes checkPop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes fabIn{from{opacity:0;transform:scale(.4) rotate(-30deg)}to{opacity:1;transform:none}}
+@keyframes shimmer{0%{left:-80%}55%,100%{left:130%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{body{background:#fff}#app{box-shadow:none;max-width:none;background:#fff}header.top,nav.bottom,.noprint,.fab,.toast,.modal-bg{display:none!important}main{padding:0}.bill{box-shadow:none;border:1.5px solid #ccc}.card,.stat{box-shadow:none;animation:none}}
 </style>
 </head>
 <body>
@@ -107,9 +132,57 @@ function luhnOk(num) {
   }
   return sum % 10 === 0;
 }
-function toast(msg) {
-  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+/* ---------- FX: sounds + haptics (WebAudio, no audio files) ---------- */
+const FX = {
+  ctx: null,
+  reduced: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches),
+  soundOn() { try { return !(Store.state.meta && Store.state.meta.sound === false); } catch (e) { return true; } },
+  ac() {
+    try {
+      if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+      return this.ctx;
+    } catch (e) { return null; }
+  },
+  tone(f0, f1, dur, type, gain, delay) {
+    if (!this.soundOn()) return;
+    const ctx = this.ac(); if (!ctx) return;
+    const t = ctx.currentTime + (delay || 0);
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(f0, t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(f1, 1), t + dur);
+    g.gain.setValueAtTime(gain || 0.06, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  },
+  tap() { this.tone(700, 350, 0.04, 'sine', 0.05); },
+  chime() { this.tone(660, 660, 0.09, 'sine', 0.06); this.tone(880, 880, 0.14, 'sine', 0.06, 0.07); },
+  buzz() { this.tone(160, 90, 0.16, 'square', 0.05); },
+  beep() { this.tone(1200, 1200, 0.07, 'sine', 0.07); }, /* reserved: future barcode scan */
+  haptic(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 10); } catch (e) {} }
+};
+document.addEventListener('pointerdown', (e) => {
+  const el = e.target && e.target.closest ? e.target.closest('button,.counter,.bchip,.card,.checks label') : null;
+  if (el) FX.tap();
+}, { passive: true });
+function animateCounts() {
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const target = +el.dataset.count || 0;
+    if (FX.reduced || target === 0 || typeof requestAnimationFrame !== 'function') { el.textContent = target; return; }
+    const t0 = performance.now(), dur = 550;
+    const step = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+function toast(msg, kind) {
+  kind = kind || 'ok';
+  const t = document.createElement('div'); t.className = 'toast' + (kind === 'err' ? ' err' : '');
+  t.innerHTML = '<span class="tcheck">' + (kind === 'err' ? '!' : '✓') + '</span><span></span>';
+  t.lastChild.textContent = msg;
   $('#toast-root').appendChild(t); setTimeout(() => t.remove(), 2600);
+  if (kind === 'err') FX.buzz(); else if (kind === 'ok') FX.chime();
 }
 
 /* ---------- Store (persistence layer — Firestore-ready) ---------- */
@@ -136,7 +209,7 @@ const Store = {
   save() {
     this.state.meta.updated_at = nowISO();
     try { localStorage.setItem(this.KEY, JSON.stringify(this.state)); }
-    catch (e) { toast('Storage full — export a backup'); }
+    catch (e) { toast('Storage full — export a backup', 'err'); }
   },
   all(coll) { const sid = this.activeShopId(); return (this.state[coll] || []).filter((r) => !r.deleted && (!r.shop_id || r.shop_id === sid)); },
   get(coll, id) { const sid = this.activeShopId(); return (this.state[coll] || []).find((r) => r.id === id && !r.deleted && (!r.shop_id || r.shop_id === sid)) || null; },
@@ -219,7 +292,9 @@ function render() {
   else if (UI.tab === 'repairs') body = homeHTML();
   else if (UI.tab === 'reports') body = reportsHTML();
   else body = moreHTML();
-  app.innerHTML = headerHTML() + '<main>' + body + '</main>' + navHTML();
+  const fab = (UI.tab === 'repairs' && !UI.form && !UI.detailId && !UI.billId) ? '<button class="fab noprint" onclick="App.newRepair()" aria-label="Add new repair">+</button>' : '';
+  app.innerHTML = headerHTML() + '<main>' + body + '</main>' + fab + navHTML();
+  animateCounts();
   if (UI.form) afterFormRender();
   window.scrollTo(0, 0);
 }
@@ -250,18 +325,19 @@ function filteredRepairs() {
 function homeHTML() {
   const all = Store.all('repairs');
   const c = (f) => f === 'all' ? all.length : all.filter((r) => r.status === f).length;
-  const ctr = (f, l) => '<div class="counter' + (UI.filter === f ? ' on' : '') + '" onclick="App.filter(\'' + f + '\')"><div class="n">' + c(f) + '</div><div class="l">' + l + '</div></div>';
-  let h = '<div class="counters">' + ctr('all', 'All') + ctr('inrepair', 'In Repair') + ctr('ready', 'Ready') + ctr('delivered', 'Delivered') + '</div>';
+  const ctr = (f, l) => '<div class="counter' + (UI.filter === f ? ' on' : '') + '" onclick="App.filter(\'' + f + '\')"><div class="n" data-count="' + c(f) + '">' + c(f) + '</div><div class="l">' + l + '</div></div>';
+  const shop = Store.state.shop || {};
+  let h = '<div class="hero"><div class="hero-h">' + esc(shop.name || 'ShopBook') + ' · Repair Board</div><div class="hero-s">' + c('ready') + ' ready for pickup · tap a tile to filter</div><div class="counters">' + ctr('all', 'All') + ctr('inrepair', 'In Repair') + ctr('ready', 'Ready') + ctr('delivered', 'Delivered') + '</div></div>';
   h += '<button class="bigbtn" onclick="App.newRepair()">+ Add New Repair</button>';
   h += '<div style="margin:12px 0"><input id="search" placeholder="Search name / phone / IMEI / model…" value="' + esc(UI.query) + '" oninput="App.search(this.value)"></div>';
   const list = filteredRepairs();
   if (!list.length) h += '<div class="empty">No repairs here yet.<br>Tap <b>Add New Repair</b> to start.</div>';
-  h += list.map(repairCard).join('');
+  h += list.map((r, i) => repairCard(r, i)).join('');
   return h;
 }
-function repairCard(r) {
+function repairCard(r, i) {
   const bal = balanceOf(r);
-  return '<div class="card" onclick="App.openDetail(\'' + r.id + '\')">' +
+  return '<div class="card" style="animation-delay:' + Math.min((i || 0) * 45, 360) + 'ms" onclick="App.openDetail(\'' + r.id + '\')">' +
     '<div style="display:flex;justify-content:space-between;gap:8px"><div class="t">' + esc(r.brand + ' ' + r.model) + '</div><span class="chip ' + r.status + '">' + STATUS[r.status] + '</span></div>' +
     '<div class="s">' + esc(r.customer || 'Customer') + (r.mobile ? ' • ' + esc(r.mobile) : '') + '</div>' +
     '<div class="s">' + esc(r.issue) + '</div>' +
@@ -329,7 +405,7 @@ function bindPattern() {
   let drawing = false;
   const hit = (el) => {
     const n = +el.dataset.n;
-    if (!UI.form.pattern.includes(n)) { UI.form.pattern.push(n); el.classList.add('hit'); syncPatternText(); }
+    if (!UI.form.pattern.includes(n)) { UI.form.pattern.push(n); el.classList.add('hit'); FX.tap(); syncPatternText(); }
   };
   grid.addEventListener('pointerdown', (e) => { drawing = true; const d = e.target.closest('.dot'); if (d) hit(d); });
   grid.addEventListener('pointermove', (e) => {
@@ -445,8 +521,9 @@ function downloadWarrantyPNG(r) {
   const till = warrantyTill(r);
   const c = document.createElement('canvas'); c.width = 900; c.height = 560;
   const x = c.getContext('2d');
-  const g = x.createLinearGradient(0, 0, 900, 560); g.addColorStop(0, '#16a34a'); g.addColorStop(1, '#14532d');
+  const g = x.createLinearGradient(0, 0, 900, 560); g.addColorStop(0, '#0b1e4b'); g.addColorStop(1, '#14532d');
   x.fillStyle = g; x.fillRect(0, 0, 900, 560);
+  x.fillStyle = '#f59e0b'; x.fillRect(0, 544, 900, 16);
   x.fillStyle = '#fff'; x.font = '700 30px sans-serif'; x.fillText('DIGITAL WARRANTY CARD', 50, 70);
   x.font = '800 54px sans-serif'; x.fillText(s.name || 'ShopBook', 50, 140);
   x.font = '32px sans-serif';
@@ -502,6 +579,7 @@ function moreHTML() {
   h += '<h3>Staff</h3><button class="btn primary" onclick="App.addStaff()">+ Add Staff</button>';
   h += staff.length ? staff.map((s) => '<div class="card" style="cursor:default"><div class="t">' + esc(s.name) + '</div><div class="s">' + esc(s.role || '') + ' · ' + esc(s.wage_type || '') + ' ' + money(s.wage || 0) + '</div><div class="row" style="margin-top:8px"><button class="btn sm" onclick="App.markAttendance(\'' + s.id + '\')">Mark Today</button><button class="btn sm" onclick="App.staffAdvance(\'' + s.id + '\')">Advance</button><button class="btn sm danger" onclick="App.delStaff(\'' + s.id + '\')">Delete</button></div><div class="s" style="margin-top:6px">' + staffSummary(s) + '</div></div>').join('') : '<div class="empty">No staff yet. Full Wage Book module comes in the next batch.</div>';
   h += '<h3>Settings &amp; Backup</h3><div class="row"><button class="btn" onclick="App.editShop()">Edit Shop Details</button><button class="btn" onclick="App.exportBackup()">Export Backup</button></div>' +
+    '<div class="row" style="margin-top:8px"><button class="btn" onclick="App.toggleSound()">' + (FX.soundOn() ? '🔊 Sound: ON' : '🔇 Sound: OFF') + '</button></div>' +
     '<div class="row" style="margin-top:8px"><label class="btn" style="text-align:center;margin:0">Import Backup<input type="file" accept=".json,application/json" style="display:none" onchange="App.importBackup(this)"></label>' +
     '<button class="btn danger" onclick="App.deleteDemo()">Delete Demo Data</button></div>' +
     '<p style="color:var(--mut);font-size:13px;margin-top:14px">ShopBook by Jamsheer JR · Batch 1<br>Data is stored on this device and is sync-ready for cloud backup.</p>';
@@ -527,6 +605,7 @@ function closeModal() { $('#modal-root').innerHTML = ''; }
 
 /* ---------- App actions ---------- */
 const App = {
+  toggleSound() { Store.state.meta.sound = !FX.soundOn(); Store.save(); toast('Sound ' + (FX.soundOn() ? 'on' : 'off'), 'info'); render(); },
   tab(t) { UI.tab = t; UI.detailId = null; UI.form = null; UI.billId = null; render(); },
   filter(f) { UI.filter = f; render(); },
   search(v) { UI.query = v; const el = $('#search'); const pos = el ? el.selectionStart : 0; render(); const n = $('#search'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } },
@@ -534,7 +613,7 @@ const App = {
   closeModal,
   saveSetup() {
     const name = $('#su-name').value.trim();
-    if (!name) { $('#su-err').textContent = 'Shop name is required.'; return; }
+    if (!name) { $('#su-err').textContent = 'Shop name is required.'; FX.buzz(); return; }
     Store.setShop({ name, place: $('#su-place').value.trim(), phone: $('#su-phone').value.replace(/\D/g, '').slice(-10), upi: $('#su-upi').value.trim(), review: $('#su-review').value.trim(), insta: $('#su-insta').value.trim() });
     toast('Shop saved'); render();
   },
@@ -590,16 +669,16 @@ const App = {
   saveRepair(another) {
     const f = collectForm();
     const err = $('#f-err');
-    if (!f.model) { err.textContent = 'Model is required.'; return; }
-    if (!f.issue) { err.textContent = 'Issue / complaint is required.'; return; }
-    if (f.imei_on && f.imei && !luhnOk(f.imei)) { err.textContent = 'IMEI is invalid — enter 15 correct digits or choose No IMEI.'; return; }
+    if (!f.model) { err.textContent = 'Model is required.'; FX.buzz(); return; }
+    if (!f.issue) { err.textContent = 'Issue / complaint is required.'; FX.buzz(); return; }
+    if (f.imei_on && f.imei && !luhnOk(f.imei)) { err.textContent = 'IMEI is invalid — enter 15 correct digits or choose No IMEI.'; FX.buzz(); return; }
     const existing = f.id ? Store.get('repairs', f.id) : null;
     const rec = existing || { id: uid(), created_at: nowISO(), deleted: false, demo: false, payments: [], ready_at: null, delivered_at: null };
     Object.assign(rec, { entry_date: f.entry_date, customer: f.customer, mobile: f.mobile, brand: f.brand, model: f.model, imei: f.imei_on ? f.imei : '', issue: f.issue, lock_type: f.lock_type, lock_value: f.lock_type === 'none' ? '' : f.lock_value, photo: f.photo, total: f.total, condition: f.condition, warranty: f.warranty, technician: f.technician, status: f.status });
     if (rec.status === 'ready' && !rec.ready_at) rec.ready_at = nowISO();
     if (rec.status === 'delivered' && !rec.delivered_at) rec.delivered_at = nowISO();
     if (!existing && f.advance > 0) rec.payments = [{ id: uid(), amount: f.advance, date: f.entry_date, note: 'Advance', created_at: nowISO() }];
-    Store.upsert('repairs', rec);
+    Store.upsert('repairs', rec); FX.haptic(12);
     toast(existing ? 'Repair updated' : 'Repair saved');
     if (another) { UI.form = blankForm({ customer: f.customer, mobile: f.mobile, entry_date: f.entry_date }); render(); }
     else { UI.form = null; UI.detailId = rec.id; render(); }
@@ -614,14 +693,14 @@ const App = {
     }
     r.status = status;
     if (status === 'ready' && !r.ready_at) r.ready_at = nowISO();
-    Store.upsert('repairs', r); toast('Status: ' + STATUS[status]); render();
+    Store.upsert('repairs', r); FX.haptic(10); toast('Status: ' + STATUS[status]); render();
   },
   confirmDeliver(id) {
     const r = Store.get('repairs', id); if (!r) return;
     const amt = Number($('#dl-amt').value || 0);
     if (amt > 0) r.payments.push({ id: uid(), amount: amt, date: todayStr(), note: 'Delivery payment', created_at: nowISO() });
     r.status = 'delivered'; r.delivered_at = nowISO(); if (!r.ready_at) r.ready_at = nowISO();
-    Store.upsert('repairs', r); closeModal(); toast('Delivered ✓'); render();
+    Store.upsert('repairs', r); closeModal(); FX.haptic(15); toast('Delivered ✓'); render();
   },
   recordPayment(id) {
     const r = Store.get('repairs', id); if (!r) return;
@@ -630,11 +709,11 @@ const App = {
   savePayment(id) {
     const r = Store.get('repairs', id); if (!r) return;
     const amt = Number($('#pay-amt').value || 0);
-    if (amt <= 0) { toast('Enter an amount'); return; }
+    if (amt <= 0) { toast('Enter an amount', 'err'); return; }
     r.payments.push({ id: uid(), amount: amt, date: $('#pay-date').value || todayStr(), note: $('#pay-note').value.trim() || 'Payment', created_at: nowISO() });
-    Store.upsert('repairs', r); closeModal(); toast('Payment saved'); render();
+    Store.upsert('repairs', r); closeModal(); FX.haptic(10); toast('Payment saved'); render();
   },
-  deleteRepair(id) { if (confirm('Delete this repair?')) { Store.softDelete('repairs', id); UI.detailId = null; toast('Deleted'); render(); } },
+  deleteRepair(id) { if (confirm('Delete this repair?')) { Store.softDelete('repairs', id); UI.detailId = null; toast('Deleted', 'info'); render(); } },
   whatsappReady(id) {
     const r = Store.get('repairs', id); if (!r) return;
     const s = Store.state.shop || {};
@@ -652,7 +731,7 @@ const App = {
     const r = Store.get('repairs', id); if (!r) return;
     const text = billText(r);
     try { if (navigator.share) { await navigator.share({ title: 'Service Bill', text }); return; } throw 0; }
-    catch (e) { try { await navigator.clipboard.writeText(text); toast('Bill copied'); } catch (e2) { toast('Share not available'); } }
+    catch (e) { try { await navigator.clipboard.writeText(text); toast('Bill copied'); } catch (e2) { toast('Share not available', 'err'); } }
   },
   warrantyCard(id) {
     const r = Store.get('repairs', id); if (!r) return;
@@ -664,21 +743,21 @@ const App = {
   reportMonth(v) { UI.reportMonth = v; render(); },
   /* khata */
   addKhata() { openModal('<h2>Add Khata</h2><label>Customer</label><input id="k-name"><label>Mobile</label><input id="k-mobile" inputmode="tel"><label>Credit amount (₹)</label><input id="k-amt" type="number" min="0"><label>Note</label><input id="k-note"><div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.saveKhata()">Save</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>'); },
-  saveKhata() { const n = $('#k-name').value.trim(); if (!n) { toast('Customer name needed'); return; } Store.upsert('khata', { id: uid(), created_at: nowISO(), deleted: false, customer: n, mobile: $('#k-mobile').value.replace(/\D/g, '').slice(-10), amount: Number($('#k-amt').value || 0), note: $('#k-note').value.trim(), date: todayStr(), payments: [] }); closeModal(); toast('Khata saved'); render(); },
+  saveKhata() { const n = $('#k-name').value.trim(); if (!n) { toast('Customer name needed', 'err'); return; } Store.upsert('khata', { id: uid(), created_at: nowISO(), deleted: false, customer: n, mobile: $('#k-mobile').value.replace(/\D/g, '').slice(-10), amount: Number($('#k-amt').value || 0), note: $('#k-note').value.trim(), date: todayStr(), payments: [] }); closeModal(); toast('Khata saved'); render(); },
   payKhata(id) { openModal('<h2>Khata Payment</h2><label>Amount (₹)</label><input id="kp-amt" type="number" min="0"><div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.saveKhataPay(\'' + id + '\')">Save</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>'); },
-  saveKhataPay(id) { const k = Store.get('khata', id); if (!k) return; const a = Number($('#kp-amt').value || 0); if (a <= 0) { toast('Enter amount'); return; } k.payments.push({ id: uid(), amount: a, date: todayStr(), created_at: nowISO() }); Store.upsert('khata', k); closeModal(); toast('Payment saved'); render(); },
+  saveKhataPay(id) { const k = Store.get('khata', id); if (!k) return; const a = Number($('#kp-amt').value || 0); if (a <= 0) { toast('Enter amount', 'err'); return; } k.payments.push({ id: uid(), amount: a, date: todayStr(), created_at: nowISO() }); Store.upsert('khata', k); closeModal(); toast('Payment saved'); render(); },
   delKhata(id) { if (confirm('Delete this khata entry?')) { Store.softDelete('khata', id); render(); } },
   /* cashbook */
   addCash(type) { openModal('<h2>' + (type === 'in' ? 'Cash In' : 'Cash Out / Expense') + '</h2><label>Amount (₹)</label><input id="c-amt" type="number" min="0"><label>Date</label><input id="c-date" type="date" value="' + todayStr() + '"><label>Note</label><input id="c-note" placeholder="e.g. Spare parts / Rent"><div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.saveCash(\'' + type + '\')">Save</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>'); },
-  saveCash(type) { const a = Number($('#c-amt').value || 0); if (a <= 0) { toast('Enter amount'); return; } Store.upsert('cashbook', { id: uid(), created_at: nowISO(), deleted: false, type, amount: a, date: $('#c-date').value || todayStr(), note: $('#c-note').value.trim() }); closeModal(); toast('Saved'); render(); },
+  saveCash(type) { const a = Number($('#c-amt').value || 0); if (a <= 0) { toast('Enter amount', 'err'); return; } Store.upsert('cashbook', { id: uid(), created_at: nowISO(), deleted: false, type, amount: a, date: $('#c-date').value || todayStr(), note: $('#c-note').value.trim() }); closeModal(); toast('Saved'); render(); },
   delCash(id) { if (confirm('Delete this entry?')) { Store.softDelete('cashbook', id); render(); } },
   /* staff (basic in Batch 1; advanced Wage Book next batch) */
   addStaff() { openModal('<h2>Add Staff</h2><label>Name</label><input id="st-name"><label>Role</label><input id="st-role" placeholder="Technician / Helper"><label>Wage type</label><select id="st-type"><option value="daily">Daily wage</option><option value="monthly">Monthly salary</option><option value="commission">Per-job commission</option></select><label>Wage amount (₹)</label><input id="st-wage" type="number" min="0"><div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.saveStaff()">Save</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>'); },
-  saveStaff() { const n = $('#st-name').value.trim(); if (!n) { toast('Name needed'); return; } Store.upsert('staff', { id: uid(), created_at: nowISO(), deleted: false, name: n, role: $('#st-role').value.trim(), wage_type: $('#st-type').value, wage: Number($('#st-wage').value || 0), attendance: {}, advances: [] }); closeModal(); toast('Staff saved'); render(); },
+  saveStaff() { const n = $('#st-name').value.trim(); if (!n) { toast('Name needed', 'err'); return; } Store.upsert('staff', { id: uid(), created_at: nowISO(), deleted: false, name: n, role: $('#st-role').value.trim(), wage_type: $('#st-type').value, wage: Number($('#st-wage').value || 0), attendance: {}, advances: [] }); closeModal(); toast('Staff saved'); render(); },
   markAttendance(id) { openModal('<h2>Mark Today</h2><div class="row"><button class="btn primary" onclick="App.saveAtt(\'' + id + '\',\'present\')">Present</button><button class="btn" onclick="App.saveAtt(\'' + id + '\',\'half\')">Half Day</button></div><div class="row" style="margin-top:8px"><button class="btn warn" onclick="App.saveAtt(\'' + id + '\',\'leave\')">Leave</button><button class="btn danger" onclick="App.saveAtt(\'' + id + '\',\'absent\')">Absent</button></div>'); },
   saveAtt(id, v) { const s = Store.get('staff', id); if (!s) return; s.attendance = s.attendance || {}; s.attendance[todayStr()] = v; Store.upsert('staff', s); closeModal(); toast('Marked ' + v); render(); },
   staffAdvance(id) { openModal('<h2>Staff Advance</h2><label>Amount (₹)</label><input id="sa-amt" type="number" min="0"><div class="row" style="margin-top:16px"><button class="btn primary" onclick="App.saveAdvance(\'' + id + '\')">Save</button><button class="btn" onclick="App.closeModal()">Cancel</button></div>'); },
-  saveAdvance(id) { const s = Store.get('staff', id); if (!s) return; const a = Number($('#sa-amt').value || 0); if (a <= 0) { toast('Enter amount'); return; } s.advances = s.advances || []; s.advances.push({ id: uid(), amount: a, date: todayStr(), created_at: nowISO() }); Store.upsert('staff', s); closeModal(); toast('Advance saved'); render(); },
+  saveAdvance(id) { const s = Store.get('staff', id); if (!s) return; const a = Number($('#sa-amt').value || 0); if (a <= 0) { toast('Enter amount', 'err'); return; } s.advances = s.advances || []; s.advances.push({ id: uid(), amount: a, date: todayStr(), created_at: nowISO() }); Store.upsert('staff', s); closeModal(); toast('Advance saved'); render(); },
   delStaff(id) { if (confirm('Delete this staff member?')) { Store.softDelete('staff', id); render(); } },
   /* backup */
   exportBackup() {
@@ -687,12 +766,12 @@ const App = {
   },
   importBackup(input) {
     const f = input.files && input.files[0]; if (!f) return;
-    f.text().then((t) => { try { Store.importJSON(t); toast('Backup restored'); UI.detailId = null; UI.form = null; render(); } catch (e) { toast('Invalid backup file'); } });
+    f.text().then((t) => { try { Store.importJSON(t); toast('Backup restored'); UI.detailId = null; UI.form = null; render(); } catch (e) { toast('Invalid backup file', 'err'); } });
   },
   deleteDemo() {
     if (!confirm('Delete all demo data?')) return;
     ['repairs', 'khata', 'cashbook', 'staff'].forEach((c) => (Store.state[c] || []).forEach((r) => { if (r.demo) { r.deleted = true; r.updated_at = nowISO(); } }));
-    Store.save(); toast('Demo data deleted'); render();
+    Store.save(); toast('Demo data deleted', 'info'); render();
   }
 };
 window.App = App;
