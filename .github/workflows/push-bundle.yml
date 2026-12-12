@@ -1,0 +1,23 @@
+name: Push bundle to main
+
+on:
+  push:
+    branches: [tmp-batch4]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  push-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push bundle HEAD to main
+        run: |
+          cp ./bundle-batch4.bundle /tmp/b.bundle
+          git checkout main
+          git fetch /tmp/b.bundle HEAD
+          git push origin FETCH_HEAD:main
