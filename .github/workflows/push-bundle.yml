@@ -1,0 +1,36 @@
+name: Push bundle
+
+on:
+  push:
+    branches: [tmp-batch5]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  push-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push bundle to main
+        run: |
+          cp ./bundle-batch5.bundle /tmp/b.bundle
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout main
+          if git fetch /tmp/b.bundle refs/heads/main; then
+            echo "Fetched refs/heads/main from bundle"
+          else
+            echo "Fetching refs/heads/main failed; listing bundle heads:"
+            git bundle list-heads /tmp/b.bundle | tee /tmp/heads.txt
+            REF=$(awk '$2 ~ /main$/ {print $2; exit}' /tmp/heads.txt)
+            if [ -z "$REF" ]; then
+              REF=$(awk 'NR==1 {print $2}' /tmp/heads.txt)
+            fi
+            echo "Fetching listed branch ref: $REF"
+            git fetch /tmp/b.bundle "$REF"
+          fi
+          git push origin FETCH_HEAD:main
