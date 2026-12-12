@@ -1,0 +1,26 @@
+name: Push bundle to main
+
+on:
+  push:
+    branches: [tmp-batch6]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  push-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push bundle to main
+        run: |
+          cp ./bundle-batch6.bundle /tmp/b.bundle
+          git bundle list-heads /tmp/b.bundle
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout main
+          git fetch /tmp/b.bundle refs/heads/main || git fetch /tmp/b.bundle $(git bundle list-heads /tmp/b.bundle | awk '{print $2}' | head -n1)
+          git push origin FETCH_HEAD:main
