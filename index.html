@@ -829,6 +829,68 @@ h3 svg{width:17px;height:17px;vertical-align:-3px;margin-right:6px;color:var(--a
 .applock-logo{width:64px;height:64px;margin:0 auto 10px;border-radius:18px;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;display:flex;align-items:center;justify-content:center}
 .applock-card h2{margin:4px 0}
 .applock-brand{margin-top:16px;font-size:11px;letter-spacing:2px;color:var(--mut,#6b7280)}
+
+/* ===== Batch 5: clean two-colour UI, new header, tools, full-screen codes ===== */
+:root{--acc2:#f59e0b;--pri-tint:#eef2f7}
+.sb5-head{position:relative;z-index:1}
+.sb5-topbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sb5-burger{width:40px;height:40px;flex:0 0 40px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sb5-burger svg{width:20px;height:20px}
+.sb5-brand{font-size:12px;font-weight:900;letter-spacing:2.5px;opacity:.92}
+.sb5-topbar .netpill{margin-left:auto}
+.sb5-idrow{display:flex;align-items:center;gap:12px}
+.sb5-ava{width:54px;height:54px;flex:0 0 54px;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;overflow:hidden}
+.sb5-ava img{width:100%;height:100%;object-fit:cover}
+.sb5-idtx{min-width:0;flex:1}
+.sb5-shop{font-size:23px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb5-sub{font-size:12.5px;opacity:.88;display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:3px;align-items:center}
+.sb5-sub .ii{display:inline-flex;align-items:center;gap:4px}
+.sb5-sub svg{width:13px;height:13px}
+.sb5-call{color:#fff;text-decoration:none;font-weight:800;display:inline-flex;align-items:center;gap:4px}
+.sb5-moderow{display:flex;gap:10px;align-items:stretch;margin-top:13px}
+.sb5-moderow .segctl{flex:1}
+.sb5-shopbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:0 13px;font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer;max-width:46%}
+.sb5-shopbtn svg{width:14px;height:14px;flex:0 0 auto}
+.sb5-shopbtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb5-demo{display:flex;align-items:center;gap:8px;margin-top:12px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:8px 10px;font-size:12px;font-weight:700}
+.sb5-demo .dt{flex:1;min-width:0}
+.sb5-demo button{border:0;border-radius:9px;padding:7px 10px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer}
+.sb5-demo .db-create{background:var(--acc2);color:#1c1005}
+.sb5-demo .db-exit{background:rgba(255,255,255,.16);color:#fff}
+.sb5-tools{margin:2px 0 14px}
+.sb5-tools-t{font-size:13px;font-weight:900;letter-spacing:1.2px;color:var(--mut);margin:0 2px 8px;text-transform:uppercase}
+.sb5-toolgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sb5-tool{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:13px 8px 11px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;font-family:inherit;box-shadow:var(--shadow);text-align:center}
+.sb5-tool:active{transform:scale(.96)}
+.sb5-tool .tic{width:42px;height:42px;border-radius:13px;background:var(--pri-tint);color:var(--accent-d);display:flex;align-items:center;justify-content:center}
+.sb5-tool .tic svg{width:22px;height:22px}
+.sb5-tool .tt{font-size:12.5px;font-weight:900;color:var(--ink);line-height:1.2}
+.sb5-tool .ts{font-size:10.5px;color:var(--mut);line-height:1.25}
+.sb5-codesfull{position:fixed;inset:0;z-index:120;background:var(--bg);display:flex;flex-direction:column}
+.sb5-cf-head{background:var(--thgrad);color:#fff;padding:14px 14px 12px;display:flex;align-items:center;gap:11px}
+.sb5-cf-back{width:38px;height:38px;flex:0 0 38px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sb5-cf-back svg{width:19px;height:19px;transform:rotate(180deg)}
+.sb5-cf-t{font-size:19px;font-weight:900}
+.sb5-cf-s{font-size:12px;opacity:.88}
+.sb5-cf-body{overflow-y:auto;padding:14px;-webkit-overflow-scrolling:touch}
+.sb5-cf-body .tst-code{background:var(--card)}
+/* two-colour discipline: primary (theme accent) + amber accent only */
+.pi-blue,.pi-green,.pi-pink{background:var(--pri-tint)!important;color:var(--accent-d)!important}
+.drw-ic{background:var(--pri-tint)!important;color:var(--accent-d)!important}
+.drw-logout .drw-ic{background:#fef2f2!important;color:#dc2626!important}
+.qchip .qic{background:var(--pri-tint);color:var(--accent-d)}
+.qchip.grad{background:linear-gradient(145deg,var(--accent),var(--accent-d))}
+.icotile{background:var(--pri-tint)!important;color:var(--accent-d)!important}
+.pnode .pnc{background:var(--pri-tint)!important;color:var(--accent-d)!important}
+.pnode.on .pnc{background:var(--accent)!important;color:#fff!important}
+.seg-inrepair{background:var(--accent)!important;opacity:.45}
+.seg-ready{background:var(--accent)!important;opacity:.72}
+.seg-delivered{background:var(--accent-d)!important}
+.dot.d-in{background:var(--accent)!important;opacity:.45}.dot.d-re{background:var(--accent)!important;opacity:.72}.dot.d-de{background:var(--accent-d)!important}
+.pipe-fill{background:var(--accent)!important}
+.drw-badge.green{background:var(--pri-tint);color:var(--accent-d)}
+.drw-badge.red{background:#fef2f2;color:#dc2626}
+.drw-badge.gold{background:#fef3c7;color:#92400e}
 </style>
 </head>
 <body>
@@ -1235,7 +1297,7 @@ const STATUS = { inrepair: 'In Repair', ready: 'Ready', delivered: 'Delivered' }
 const BRANDS = ['Samsung','iPhone','Redmi','Vivo','Oppo','Realme','OnePlus','Poco','Moto','Other'];
 
 /* ---------- UI state ---------- */
-const UI = { tab: 'repairs', filter: 'all', query: '', detailId: null, editingId: null, form: null, billId: null, reportMonth: todayStr().slice(0, 7), reportDay: todayStr(), reportView: 'money', authView: 'welcome', resetEmail: '', resetCodeShown: '', unlocked: false, staffMode: false, readonly: false, pinBuf: '', pinReturn: 'more', module: null, mod: {}, drawer: false, pinModule: null, tourIdx: null, tour: 0, testerOnly: false };
+const UI = { tab: 'repairs', filter: 'all', query: '', detailId: null, editingId: null, form: null, billId: null, reportMonth: todayStr().slice(0, 7), reportDay: todayStr(), reportView: 'money', authView: 'welcome', resetEmail: '', resetCodeShown: '', unlocked: false, staffMode: false, readonly: false, pinBuf: '', pinReturn: 'more', module: null, mod: {}, drawer: false, codesFull: false, pinModule: null, tourIdx: null, tour: 0, testerOnly: false };
 let deferredInstall = null;
 
 
@@ -1265,6 +1327,8 @@ const ICONS = {
   user: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/>',
   wallet: '<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H19a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 16.5z"/><path d="M4 10.5h16"/><circle cx="16.5" cy="14.5" r="1.1" fill="currentColor" stroke="none"/>',
   cash: '<rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5h.01M17.5 14.5h.01"/>',
+  qr: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 13.5h3v3h-3zM20.5 13.5v.01M13.5 20.5v.01M17 17h3.5v3.5"/>',
+  key: '<circle cx="8" cy="15.5" r="4.5"/><path d="M11.2 12.3L20 3.5M16.5 7l3 3M13.8 9.7l2.4 2.4"/>',
   users: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.9-3 3-4.5 5.5-4.5s4.6 1.5 5.5 4.5"/><path d="M15.5 5.8a3.2 3.2 0 0 1 0 5.6M17.8 15.3c1.4.7 2.4 2 2.9 4.2"/>'
 };
 function icon(name) {
@@ -1297,21 +1361,20 @@ function headerHTML() {
   const staff = UI.staffMode || (lockEnabled() && !UI.unlocked);
   const multi = myMemberships().length > 1;
   const initial = esc(((s.name || 'S').trim()[0] || 'S').toUpperCase());
-  let h = '<header class="apphead"><div class="glasscard"><div class="gc-top">';
-  h += s.logo ? '<div class="logo-tile"><img class="g-logo" src="' + s.logo + '"></div>' : '<div class="logo-tile">' + icon('phone') + '<span class="logo-badge">' + icon('wrench') + '</span></div>';
-  h += '<div class="ah-titles"><div class="ah-shop">' + esc(s.name || 'ShopBook') + '</div><div class="ah-tag">' + t('hdr.tagline') + '</div></div>';
-  h += '<button class="gc-menu" onclick="App.openDrawer()" aria-label="Menu">' + icon('dots') + '</button>';
-  h += '</div>';
-  h += '<div class="gc-status">';
+  let h = '<header class="apphead"><div class="sb5-head">';
+  h += '<div class="sb5-topbar"><button class="sb5-burger" onclick="App.openDrawer()" aria-label="' + esc(t('menu')) + '">' + icon('menu') + '</button><span class="sb5-brand">SHOPBOOK</span>' + netPillHTML() + '</div>';
+  h += '<div class="sb5-idrow">';
+  h += s.logo ? '<div class="sb5-ava"><img src="' + s.logo + '" alt=""></div>' : '<div class="sb5-ava">' + initial + '</div>';
+  h += '<div class="sb5-idtx"><div class="sb5-shop">' + esc(s.name || 'ShopBook') + '</div><div class="sb5-sub">';
   if (s.place) h += '<span class="ii">' + icon('pin') + esc(s.place) + '</span>';
-  if (s.phone) h += '<a class="callchip" href="tel:' + esc(s.phone) + '">' + icon('phone') + esc(s.phone) + '</a>';
-  h += netPillHTML() + '</div>';
-  h += '<div class="gc-chips">' + trialChipHTML() + '</div>';
-  h += '<div class="mode-row"><div class="segctl"><span class="seg-ind' + (staff ? ' staff' : '') + '"></span>' +
+  if (s.phone) h += '<a class="sb5-call" href="tel:' + esc(s.phone) + '">' + icon('phone') + esc(s.phone) + '</a>';
+  h += '<span>' + t('hdr.tagline') + '</span></div></div>';
+  h += trialChipHTML() + '</div>';
+  h += '<div class="sb5-moderow"><div class="segctl"><span class="seg-ind' + (staff ? ' staff' : '') + '"></span>' +
     '<button class="segbtn' + (!staff ? ' on' : '') + '" onclick="App.setMode(\'owner\')">' + icon('crown') + t('hdr.owner') + '</button>' +
     '<button class="segbtn' + (staff ? ' on' : '') + '" onclick="App.setMode(\'staff\')">' + icon('user') + t('hdr.staff') + '</button></div>';
-  h += '<button class="shopchip" onclick="App.openModule(\'myshops\')"><span class="shopava">' + initial + '</span><span class="shopchip-name">' + esc(s.name || 'My Shop') + '</span>' + (multi ? icon('chev') : '') + '</button></div>';
-  if (Auth.isDemo()) h += '<div class="demobar"><span class="dt">' + t('hdr.demoSample') + '</span><button class="db-create" onclick="App.demoToSignup()">' + t('hdr.createAccount') + '</button><button class="db-exit" onclick="App.exitDemo()">' + t('hdr.exitDemo') + '</button></div>';
+  h += '<button class="sb5-shopbtn" onclick="App.openModule(\'myshops\')">' + icon('shop') + '<span>' + esc(s.name || 'My Shop') + '</span>' + (multi ? icon('chev') : '') + '</button></div>';
+  if (Auth.isDemo()) h += '<div class="sb5-demo"><span class="dt">' + t('hdr.demoSample') + '</span><button class="db-create" onclick="App.demoToSignup()">' + t('hdr.createAccount') + '</button><button class="db-exit" onclick="App.exitDemo()">' + t('hdr.exitDemo') + '</button></div>';
   h += '</div></header>';
   return h;
 }
@@ -1343,10 +1406,11 @@ function render() {
   const ti = trialInfo();
   const tf = (!ti.demo && !ti.pro && !ti.expired && ti.left <= 7 && UI.tab === 'repairs' && !UI.form && !UI.detailId && !UI.billId)
     ? '<button class="trialfloat noprint" onclick="App.showPaywall()">' + t('hdr.trialLeft', { n: ti.left, s: ti.left === 1 ? '' : 's' }) + '</button>' : '';
-  app.innerHTML = headerHTML() + bannersHTML() + '<main>' + body + '</main>' + tf + (UI.tab === 'repairs' && !UI.form && !UI.detailId && !UI.billId && !UI.module ? techPillHTML() : '') + navHTML() + (UI.drawer && typeof drawerHTML === 'function' ? drawerHTML() : '') + (UI.tour && typeof tourHTML === 'function' ? tourHTML() : ''); if (typeof App.gBootChecks === 'function') App.gBootChecks();
+  app.innerHTML = headerHTML() + bannersHTML() + '<main>' + body + '</main>' + tf + (UI.tab === 'repairs' && !UI.form && !UI.detailId && !UI.billId && !UI.module ? techPillHTML() : '') + navHTML() + (UI.drawer && typeof drawerHTML === 'function' ? drawerHTML() : '') + (UI.tour && typeof tourHTML === 'function' ? tourHTML() : '') + (UI.codesFull && typeof codesFullHTML === 'function' ? codesFullHTML() : ''); if (typeof App.gBootChecks === 'function') App.gBootChecks();
   animateCounts();
   maybeShowInstall();
   if (UI.form) afterFormRender();
+  navPersist();
   window.scrollTo(0, 0);
 }
 
@@ -1504,6 +1568,11 @@ function homeHTML() {
     qchip('wallet', t('home.khata'), '', "App.openModule('khata')") +
     qchip('cash', t('home.cashbook'), '', "App.openModule('cashbook')") +
     qchip('users', t('home.staff'), '', "App.openModule('salary')") + '</div>';
+  h += '<div class="sb5-tools"><div class="sb5-tools-t">' + t('home.tools') + '</div><div class="sb5-toolgrid">' +
+    '<button class="sb5-tool" onclick="App.openModule(\'tester\')"><span class="tic">' + icon('bolt') + '</span><span class="tt">' + t('home.hwTest') + '</span><span class="ts">' + t('home.hwTestSub') + '</span></button>' +
+    '<button class="sb5-tool" onclick="App.openCodes()"><span class="tic">' + icon('key') + '</span><span class="tt">' + t('home.svcCodes') + '</span><span class="ts">' + t('home.svcCodesSub') + '</span></button>' +
+    '<button class="sb5-tool" onclick="App.scanOpen()"><span class="tic">' + icon('qr') + '</span><span class="tt">' + t('home.qrScan') + '</span><span class="ts">' + t('home.qrScanSub') + '</span></button>' +
+    '</div></div>';
   h += '<div class="searchfield">' + icon('search') + '<input id="search" placeholder="' + t('home.searchPh') + '" value="' + esc(UI.query) + '" oninput="App.search(this.value)"></div>';
   const dstr = (off) => { const d = new Date(); d.setDate(d.getDate() - off); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   const days7 = [6, 5, 4, 3, 2, 1, 0].map(dstr);
@@ -1877,7 +1946,7 @@ function maybeShowInstall() {
 /* ---------- App actions ---------- */
 const App = {
   toggleSound() { Store.state.meta.sound = !FX.soundOn(); Store.save(); toast('Sound ' + (FX.soundOn() ? 'on' : 'off'), 'info'); render(); },
-  tab(t) { UI.tab = t; UI.detailId = null; UI.form = null; UI.billId = null; UI.module = null; UI.drawer = false; render(); },
+  tab(t) { UI.tab = t; UI.detailId = null; UI.form = null; UI.billId = null; UI.module = null; UI.drawer = false; UI.codesFull = false; navPush(); render(); },
   filter(f) { UI.filter = f; render(); },
   search(v) { UI.query = v; const el = $('#search'); const pos = el ? el.selectionStart : 0; render(); const n = $('#search'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } },
   back() { UI.detailId = null; render(); },
@@ -1906,7 +1975,7 @@ const App = {
     closeModal(); toast('Shop updated'); render();
   },
   /* repairs */
-  newRepair() { if (!guardWrite()) return; UI.form = blankForm(); UI.detailId = null; render(); },
+  newRepair() { if (!guardWrite()) return; UI.form = blankForm(); UI.detailId = null; navPush(); render(); },
   editRepair(id) {
     const r = Store.get('repairs', id); if (!r) return;
     UI.form = blankForm({ id: r.id, entry_date: r.entry_date, customer: r.customer, mobile: r.mobile, brand: r.brand, model: r.model, imei_on: !!r.imei, imei: r.imei || '', issue: r.issue, lock_type: r.lock_type || 'none', lock_value: r.lock_value || '', pattern: (r.lock_type === 'pattern' && r.lock_value) ? r.lock_value.split('-').map(Number).filter(Boolean) : [], photo: r.photo || '', total: r.total, advance: '', condition: r.condition || [], warranty: r.warranty, technician: r.technician || '', status: r.status });
@@ -1957,7 +2026,7 @@ const App = {
     if (another) { UI.form = blankForm({ customer: f.customer, mobile: f.mobile, entry_date: f.entry_date }); render(); }
     else { UI.form = null; UI.detailId = rec.id; render(); }
   },
-  openDetail(id) { UI.detailId = id; render(); },
+  openDetail(id) { UI.detailId = id; navPush(); render(); },
   setStatus(id, status) {
     if (!guardWrite()) return;
     const r = Store.get('repairs', id); if (!r) return;
@@ -2238,7 +2307,7 @@ window.App = App;
    function declarations below intentionally replace the Batch-1
    auth screens (later declarations win in the same script). */
 
-const APP_VERSION = '8.0.0';
+const APP_VERSION = '9.0.0';
 const MODS = {};
 
 /* ---------- i18n ---------- */
@@ -2659,7 +2728,7 @@ App.setLang = function (l) {
   render();
 };
 App.setTheme = function (name) { applyTheme(name); render(); };
-App.openDrawer = function () { UI.drawer = true; render(); };
+App.openDrawer = function () { UI.drawer = true; navPush(); render(); };
 App.closeDrawer = function () { UI.drawer = false; render(); };
 App.switchShop = function (id) {
   if (!id) return;
@@ -3090,9 +3159,9 @@ Object.assign(App, {
   openModule(name) {
     if (!MODS[name]) { toast(t('home.noRepairs'), 'info'); return; }
     UI.module = name; UI.drawer = false; UI.detailId = null; UI.form = null; UI.billId = null;
-    FX.tap(); render();
+    FX.tap(); navPush(); render();
   },
-  closeModule() { UI.module = null; render(); },
+  closeModule() { UI.module = null; navPush(); render(); },
   askPinModule(name) { UI.pinModule = name; UI.module = null; UI.pinBuf = ''; UI.tab = 'reports'; render(); },
   scanOpen() { UI.mod.scan = true; this.openModule('sales'); }
 });
@@ -4292,6 +4361,17 @@ function lockCardC(moduleName) {
 /* ---------------- i18n: glass + tester ---------------- */
 I18N_ADD({
 en: {
+ 'home.tools':'Quick Tools','home.hwTest':'Hardware Test','home.hwTestSub':'Touch, display, sound & more','home.svcCodes':'Service Codes','home.svcCodesSub':'Secret codes by brand','home.qrScan':'QR Scan','home.qrScanSub':'Scan barcode / QR'
+},
+ml: {
+ 'home.tools':'ക്വിക്ക് ടൂൾസ്','home.hwTest':'ഹാർഡ്‌വെയർ ടെസ്റ്റ്','home.hwTestSub':'ടച്ച്, ഡിസ്പ്ലേ, സൗണ്ട് തുടങ്ങിയവ','home.svcCodes':'സർവീസ് കോഡുകൾ','home.svcCodesSub':'ബ്രാൻഡ് അനുസരിച്ച് രഹസ്യ കോഡുകൾ','home.qrScan':'QR സ്കാൻ','home.qrScanSub':'ബാർകോഡ് / QR സ്കാൻ ചെയ്യൂ'
+},
+hi: {
+ 'home.tools':'क्विक टूल्स','home.hwTest':'हार्डवेयर टेस्ट','home.hwTestSub':'टच, डिस्प्ले, साउंड आदि','home.svcCodes':'सर्विस कोड','home.svcCodesSub':'ब्रांड अनुसार सीक्रेट कोड','home.qrScan':'QR स्कैन','home.qrScanSub':'बारकोड / QR स्कैन करें'
+}
+});
+I18N_ADD({
+en: {
  'glass.title':'Glass Matching Hub','glass.sub':'Find the right tempered glass, combo and touch for any model',
  'glass.tabGlass':'Glass','glass.tabCombo':'Combo','glass.tabTouch':'Touch / OCA',
  'glass.searchPh':'Search model, e.g. S23 Ultra, Note 13…','glass.all':'All','glass.uv':'UV Curved','glass.flat':'Normal · Flat',
@@ -5130,8 +5210,10 @@ function tstViewHTML(testId, standalone) {
 }
 function tstSetText(id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; }
 App.testerOpen = function (id) {
+  if (id === 'codes' && !UI.testerOnly) { App.openCodes(); return; }
   App.testerStop();
   cmod().test = id;
+  navPush();
   render();
   if (id === 'camera') setTimeout(() => App.tstCamStart(), 60);
   if (id === 'battery') setTimeout(() => App.tstBattery(), 60);
@@ -7354,8 +7436,95 @@ MODS.printer = { title: () => t('prt.title'), html: () => printerHTML() };
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; });
 window.addEventListener('online', updateNetPill);
 window.addEventListener('offline', updateNetPill);
+
+/* ---------- Batch 5: full-screen service codes ---------- */
+function codesFullHTML() {
+  const S = tstState();
+  const brands = Object.keys(TST_CODES);
+  let h = '<div class="sb5-codesfull" role="dialog" aria-label="' + esc(t('tst.codes')) + '">';
+  h += '<div class="sb5-cf-head"><button class="sb5-cf-back" onclick="App.closeCodes()" aria-label="' + esc(t('tst.back')) + '">' + icon('chev') + '</button><div><div class="sb5-cf-t">' + esc(t('tst.codes')) + '</div><div class="sb5-cf-s">' + esc(t('tst.codesSub')) + '</div></div></div>';
+  h += '<div class="sb5-cf-body"><p class="tst-hint">' + esc(t('tst.codesHint')) + '</p>';
+  h += '<div class="chiprow tst-brands">' + brands.map((b) => '<button class="fbtn' + (S.brand === b ? ' on' : '') + '" onclick="App.tstBrand(decodeURIComponent(\'' + aqC(b) + '\'))">' + esc(b) + '</button>').join('') + '</div>';
+  h += '<div class="tst-codes">' + (TST_CODES[S.brand] || []).map((row) =>
+    '<div class="tst-code"><div class="tst-code-info"><div class="tst-code-name">' + esc(row[0]) + '</div><div class="tst-code-val">' + esc(row[1]) + '</div></div>' +
+    '<button class="tst-btn sm" onclick="App.tstCopyCode(decodeURIComponent(\'' + aqC(row[1]) + '\'))">' + esc(t('tst.copy')) + '</button>' +
+    '<a class="tst-btn sm dial" href="tel:' + encodeURIComponent(row[1]) + '">' + esc(t('tst.dial')) + '</a></div>').join('') + '</div>';
+  h += '</div></div>';
+  return h;
+}
+App.openCodes = function () { UI.codesFull = true; navPush(); render(); };
+App.closeCodes = function () { UI.codesFull = false; navPush(); render(); };
+
+/* ---------- Batch 5: back button + refresh restore ---------- */
+function navSnap() {
+  let test = null;
+  try { test = (typeof cmod === 'function' && cmod()) ? (cmod().test || null) : null; } catch (e) {}
+  return { tab: UI.tab, module: UI.module, detailId: UI.detailId, billId: UI.billId, form: UI.form || null, filter: UI.filter, codesFull: !!UI.codesFull, test: test, authView: UI.authView };
+}
+function navPersist() {
+  try { sessionStorage.setItem('sb_ui', JSON.stringify(navSnap())); } catch (e) {}
+}
+function navPush() {
+  navPersist();
+  try { history.pushState({ sb: navSnap() }, ''); } catch (e) {}
+}
+function navApply(s) {
+  if (!s) return;
+  UI.tab = s.tab || 'repairs';
+  UI.module = (s.module && MODS[s.module]) ? s.module : null;
+  UI.detailId = s.detailId || null;
+  UI.billId = s.billId || null;
+  UI.form = s.form || null;
+  UI.filter = s.filter || 'all';
+  UI.codesFull = !!s.codesFull;
+  UI.drawer = false;
+  if (s.authView) UI.authView = s.authView;
+  try { if (typeof cmod === 'function' && cmod()) cmod().test = s.test || null; } catch (e) {}
+  render();
+}
+function navStepBack() {
+  const modalRoot = document.getElementById('modal-root');
+  if (modalRoot && modalRoot.innerHTML) { closeModal(); return true; }
+  if (UI.codesFull) { UI.codesFull = false; render(); return true; }
+  if (UI.drawer) { UI.drawer = false; render(); return true; }
+  let test = null;
+  try { test = cmod() ? cmod().test : null; } catch (e) {}
+  if (UI.module === 'tester' && test) { App.testerBack(); return true; }
+  if (UI.module) { UI.module = null; render(); return true; }
+  if (UI.billId) { UI.billId = null; render(); return true; }
+  if (UI.form) { UI.form = null; render(); return true; }
+  if (UI.detailId) { UI.detailId = null; render(); return true; }
+  if (UI.tab !== 'repairs') { UI.tab = 'repairs'; render(); return true; }
+  return false;
+}
+function navRestore() {
+  try {
+    const raw = sessionStorage.getItem('sb_ui');
+    if (!raw) return false;
+    const s = JSON.parse(raw);
+    if (!s) return false;
+    UI.tab = s.tab || 'repairs';
+    UI.module = (s.module && MODS[s.module]) ? s.module : null;
+    UI.detailId = s.detailId || null;
+    UI.billId = s.billId || null;
+    UI.form = s.form || null;
+    UI.filter = s.filter || 'all';
+    UI.codesFull = !!s.codesFull;
+    if (s.authView) UI.authView = s.authView;
+    try { if (cmod()) cmod().test = s.test || null; } catch (e) {}
+    return true;
+  } catch (e) { return false; }
+}
+window.addEventListener('popstate', function (e) {
+  const modalRoot = document.getElementById('modal-root');
+  if (modalRoot && modalRoot.innerHTML) { closeModal(); navPush(); return; }
+  if (e && e.state && e.state.sb) { navApply(e.state.sb); navPersist(); return; }
+  if (navStepBack()) { navPush(); }
+});
 if (location.hash === '#tester') UI.testerOnly = true;
 window.addEventListener('hashchange', () => { UI.testerOnly = location.hash === '#tester'; render(); });
+navRestore();
+try { history.replaceState({ sb: navSnap() }, ''); } catch (e) {}
 render();
 if ('serviceWorker' in navigator) {
   const hadController = !!navigator.serviceWorker.controller;
