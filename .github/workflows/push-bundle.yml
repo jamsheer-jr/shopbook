@@ -19,5 +19,11 @@ jobs:
         run: |
           cp ./bundle-batch4.bundle /tmp/b.bundle
           git checkout main
-          git fetch /tmp/b.bundle HEAD
-          git push origin FETCH_HEAD:main
+          git bundle list-heads /tmp/b.bundle
+          git fetch /tmp/b.bundle '+refs/heads/*:refs/remotes/bundle/*'
+          if git rev-parse --verify refs/remotes/bundle/main >/dev/null 2>&1; then
+            git push origin refs/remotes/bundle/main:main
+          else
+            ref=$(git for-each-ref --format='%(refname)' refs/remotes/bundle | head -n 1)
+            git push origin "$ref:main"
+          fi
