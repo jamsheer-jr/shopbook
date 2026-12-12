@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1e4b">
+<meta name="theme-color" content="#eef2f9">
 <title>ShopBook by Jamsheer JR</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -18,9 +18,6 @@ header.top .sub{font-size:13px;color:#c7d7f5;margin-top:3px}
 header.top .brand{font-size:11px;color:#fbbf24;margin-top:7px;letter-spacing:1.2px;font-weight:700}
 main{flex:1;padding:14px 14px 195px}
 h2{font-size:20px;font-weight:800;margin:4px 0 12px;color:var(--navy)}h3{font-size:15px;font-weight:800;margin:20px 0 8px;color:var(--navy)}
-.apphead{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#0a1f52 0%,#27348f 52%,#5b4bc4 100%);border-radius:0 0 30px 30px;padding:16px 14px 56px;box-shadow:0 14px 30px rgba(10,31,82,.3)}
-.apphead::before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(129,140,248,.6),transparent 70%);filter:blur(26px);top:-80px;right:-50px;pointer-events:none}
-.apphead::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.4),transparent 70%);filter:blur(30px);bottom:-70px;left:-40px;pointer-events:none}
 .glasscard{position:relative;z-index:1;background:rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 28px rgba(5,10,40,.25)}
 .gc-top{display:flex;align-items:center;gap:12px}
 .gc-menu{margin-left:auto;width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.13);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .15s}
@@ -337,14 +334,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 4px;b
 .ripple.dark{background:rgba(37,99,235,.16)}
 @keyframes rippleFx{to{transform:scale(2.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{body{background:#fff}#app{box-shadow:none;max-width:none;background:#fff}header.top,header.apphead,nav.bottom,.noprint,.fab,.trialfloat,.toast,.modal-bg,.ann-bg{display:none!important}main{padding:0}.bill{box-shadow:none;border:1.5px solid #ccc}.card,.stat{box-shadow:none;animation:none}}
+@media print{body{background:#fff}#app{box-shadow:none;max-width:none;background:#fff}header.top,header.sb6-head,nav.bottom,.noprint,.fab,.trialfloat,.toast,.modal-bg,.ann-bg{display:none!important}main{padding:0}.bill{box-shadow:none;border:1.5px solid #ccc}.card,.stat{box-shadow:none;animation:none}}
 /* ===== ShopBook Batch 2 — Chunk A CSS =====
    Theme overrides, auth redesign (auth2-), drawer (drw-),
    theme picker (thm-), language pills, shared module classes.
    Inserted at the end of the style block; later rules win. */
 
 /* --- theme overrides --- */
-.apphead{background:var(--thgrad)}
 header.top{background:var(--thgrad)}
 body{background:var(--bg)}
 #app{background:var(--bg)}
@@ -832,31 +828,6 @@ h3 svg{width:17px;height:17px;vertical-align:-3px;margin-right:6px;color:var(--a
 
 /* ===== Batch 5: clean two-colour UI, new header, tools, full-screen codes ===== */
 :root{--acc2:#f59e0b;--pri-tint:#eef2f7}
-.sb5-head{position:relative;z-index:1}
-.sb5-topbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.sb5-burger{width:40px;height:40px;flex:0 0 40px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.sb5-burger svg{width:20px;height:20px}
-.sb5-brand{font-size:12px;font-weight:900;letter-spacing:2.5px;opacity:.92}
-.sb5-topbar .netpill{margin-left:auto}
-.sb5-idrow{display:flex;align-items:center;gap:12px}
-.sb5-ava{width:54px;height:54px;flex:0 0 54px;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;overflow:hidden}
-.sb5-ava img{width:100%;height:100%;object-fit:cover}
-.sb5-idtx{min-width:0;flex:1}
-.sb5-shop{font-size:23px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sb5-sub{font-size:12.5px;opacity:.88;display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:3px;align-items:center}
-.sb5-sub .ii{display:inline-flex;align-items:center;gap:4px}
-.sb5-sub svg{width:13px;height:13px}
-.sb5-call{color:#fff;text-decoration:none;font-weight:800;display:inline-flex;align-items:center;gap:4px}
-.sb5-moderow{display:flex;gap:10px;align-items:stretch;margin-top:13px}
-.sb5-moderow .segctl{flex:1}
-.sb5-shopbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:0 13px;font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer;max-width:46%}
-.sb5-shopbtn svg{width:14px;height:14px;flex:0 0 auto}
-.sb5-shopbtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sb5-demo{display:flex;align-items:center;gap:8px;margin-top:12px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:8px 10px;font-size:12px;font-weight:700}
-.sb5-demo .dt{flex:1;min-width:0}
-.sb5-demo button{border:0;border-radius:9px;padding:7px 10px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer}
-.sb5-demo .db-create{background:var(--acc2);color:#1c1005}
-.sb5-demo .db-exit{background:rgba(255,255,255,.16);color:#fff}
 .sb5-tools{margin:2px 0 14px}
 .sb5-tools-t{font-size:13px;font-weight:900;letter-spacing:1.2px;color:var(--mut);margin:0 2px 8px;text-transform:uppercase}
 .sb5-toolgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -891,6 +862,52 @@ h3 svg{width:17px;height:17px;vertical-align:-3px;margin-right:6px;color:var(--a
 .drw-badge.green{background:var(--pri-tint);color:var(--accent-d)}
 .drw-badge.red{background:#fef2f2;color:#dc2626}
 .drw-badge.gold{background:#fef3c7;color:#92400e}
+/* ===== Batch 6: ShopBook-own light header (no gradient hero) ===== */
+.sb6-head{background:var(--bg);color:var(--ink);padding:12px 14px 2px}
+.sb6-topbar{display:flex;align-items:center;gap:10px}
+.sb6-burger{width:40px;height:40px;flex:0 0 40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow)}
+.sb6-burger svg{width:20px;height:20px}
+.sb6-brand{display:flex;align-items:center;gap:8px;min-width:0}
+.sb6-logo{width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center}
+.sb6-logo svg{width:18px;height:18px}
+.sb6-word{font-size:15px;font-weight:900;letter-spacing:2px;color:var(--ink)}
+.sb6-word b{color:var(--accent-d);font-weight:900}
+.sb6-head .netpill{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.sb6-card{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px 13px 19px;margin-top:12px;box-shadow:var(--shadow);overflow:hidden}
+.sb6-accentbar{position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--accent),var(--acc2))}
+.sb6-ava{width:50px;height:50px;flex:0 0 50px;border-radius:15px;background:var(--pri-tint);color:var(--accent-d);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;overflow:hidden}
+.sb6-ava img{width:100%;height:100%;object-fit:cover}
+.sb6-idtx{min-width:0;flex:1}
+.sb6-shop{font-size:20px;font-weight:900;line-height:1.15;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb6-sub{font-size:12px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:3px;align-items:center}
+.sb6-sub .ii{display:inline-flex;align-items:center;gap:4px}
+.sb6-sub svg{width:13px;height:13px;color:var(--accent-d)}
+.sb6-call{color:var(--accent-d);text-decoration:none;font-weight:800;display:inline-flex;align-items:center;gap:4px}
+.sb6-card .trialchip{margin-top:0;flex:0 0 auto;background:#fef3c7;color:#92400e;border-color:#fde68a}
+.sb6-card .trialchip.pro{background:var(--pri-tint);color:var(--accent-d);border-color:var(--line)}
+.sb6-card .trialchip.low{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+.sb6-moderow{display:flex;gap:9px;align-items:stretch;margin-top:11px}
+.sb6-head .segctl{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.sb6-head .seg-ind{background:var(--accent);box-shadow:0 4px 10px rgba(0,0,0,.16)}
+.sb6-head .segbtn{color:var(--mut)}
+.sb6-head .segbtn.on{color:#fff}
+.sb6-head .segbtn.on svg{color:var(--acc2)}
+.sb6-shopbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 13px;font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer;max-width:46%;box-shadow:var(--shadow)}
+.sb6-shopbtn svg{width:14px;height:14px;flex:0 0 auto;color:var(--accent-d)}
+.sb6-shopbtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb6-demo{display:flex;align-items:center;gap:8px;margin-top:11px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:7px 9px;font-size:12px;font-weight:700;color:#92400e}
+.sb6-demo .dt{flex:1;min-width:0}
+.sb6-demo button{border-radius:9px;padding:7px 10px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer}
+.sb6-demo .db-create{border:0;background:var(--acc2);color:#1c1005}
+.sb6-demo .db-exit{background:transparent;border:1px solid #fcd34d;color:#92400e}
+.pipeline{margin:10px 2px 14px}
+[data-theme="obsidian"] .sb6-logo{color:#111}
+[data-theme="obsidian"] .sb6-head .segbtn.on{color:#111}
+[data-theme="obsidian"] .sb6-head .segbtn.on svg{color:#111}
+[data-theme="obsidian"] .sb6-card .trialchip{background:#292018;color:#fde68a;border-color:#57534e}
+[data-theme="obsidian"] .sb6-card .trialchip.low{background:#3a1512;color:#fecaca;border-color:#7f1d1d}
+[data-theme="obsidian"] .sb6-demo{background:#292018;border-color:#57534e;color:#fde68a}
+[data-theme="obsidian"] .sb6-demo .db-exit{border-color:#57534e;color:#fde68a}
 </style>
 </head>
 <body>
@@ -1361,21 +1378,22 @@ function headerHTML() {
   const staff = UI.staffMode || (lockEnabled() && !UI.unlocked);
   const multi = myMemberships().length > 1;
   const initial = esc(((s.name || 'S').trim()[0] || 'S').toUpperCase());
-  let h = '<header class="apphead"><div class="sb5-head">';
-  h += '<div class="sb5-topbar"><button class="sb5-burger" onclick="App.openDrawer()" aria-label="' + esc(t('menu')) + '">' + icon('menu') + '</button><span class="sb5-brand">SHOPBOOK</span>' + netPillHTML() + '</div>';
-  h += '<div class="sb5-idrow">';
-  h += s.logo ? '<div class="sb5-ava"><img src="' + s.logo + '" alt=""></div>' : '<div class="sb5-ava">' + initial + '</div>';
-  h += '<div class="sb5-idtx"><div class="sb5-shop">' + esc(s.name || 'ShopBook') + '</div><div class="sb5-sub">';
+  let h = '<header class="sb6-head">';
+  h += '<div class="sb6-topbar"><button class="sb6-burger" onclick="App.openDrawer()" aria-label="' + esc(t('menu')) + '">' + icon('menu') + '</button>' +
+    '<span class="sb6-brand"><span class="sb6-logo">' + icon('wrench') + '</span><span class="sb6-word">SHOP<b>BOOK</b></span></span>' + netPillHTML() + '</div>';
+  h += '<div class="sb6-card"><span class="sb6-accentbar"></span>';
+  h += s.logo ? '<div class="sb6-ava"><img src="' + s.logo + '" alt=""></div>' : '<div class="sb6-ava">' + initial + '</div>';
+  h += '<div class="sb6-idtx"><div class="sb6-shop">' + esc(s.name || 'ShopBook') + '</div><div class="sb6-sub">';
   if (s.place) h += '<span class="ii">' + icon('pin') + esc(s.place) + '</span>';
-  if (s.phone) h += '<a class="sb5-call" href="tel:' + esc(s.phone) + '">' + icon('phone') + esc(s.phone) + '</a>';
+  if (s.phone) h += '<a class="sb6-call" href="tel:' + esc(s.phone) + '">' + icon('phone') + esc(s.phone) + '</a>';
   h += '<span>' + t('hdr.tagline') + '</span></div></div>';
   h += trialChipHTML() + '</div>';
-  h += '<div class="sb5-moderow"><div class="segctl"><span class="seg-ind' + (staff ? ' staff' : '') + '"></span>' +
+  h += '<div class="sb6-moderow"><div class="segctl"><span class="seg-ind' + (staff ? ' staff' : '') + '"></span>' +
     '<button class="segbtn' + (!staff ? ' on' : '') + '" onclick="App.setMode(\'owner\')">' + icon('crown') + t('hdr.owner') + '</button>' +
     '<button class="segbtn' + (staff ? ' on' : '') + '" onclick="App.setMode(\'staff\')">' + icon('user') + t('hdr.staff') + '</button></div>';
-  h += '<button class="sb5-shopbtn" onclick="App.openModule(\'myshops\')">' + icon('shop') + '<span>' + esc(s.name || 'My Shop') + '</span>' + (multi ? icon('chev') : '') + '</button></div>';
-  if (Auth.isDemo()) h += '<div class="sb5-demo"><span class="dt">' + t('hdr.demoSample') + '</span><button class="db-create" onclick="App.demoToSignup()">' + t('hdr.createAccount') + '</button><button class="db-exit" onclick="App.exitDemo()">' + t('hdr.exitDemo') + '</button></div>';
-  h += '</div></header>';
+  h += '<button class="sb6-shopbtn" onclick="App.openModule(\'myshops\')">' + icon('shop') + '<span>' + esc(s.name || 'My Shop') + '</span>' + (multi ? icon('chev') : '') + '</button></div>';
+  if (Auth.isDemo()) h += '<div class="sb6-demo"><span class="dt">' + t('hdr.demoSample') + '</span><button class="db-create" onclick="App.demoToSignup()">' + t('hdr.createAccount') + '</button><button class="db-exit" onclick="App.exitDemo()">' + t('hdr.exitDemo') + '</button></div>';
+  h += '</header>';
   return h;
 }
 function bannersHTML() {
@@ -2307,7 +2325,7 @@ window.App = App;
    function declarations below intentionally replace the Batch-1
    auth screens (later declarations win in the same script). */
 
-const APP_VERSION = '9.0.0';
+const APP_VERSION = '10.0.0';
 const MODS = {};
 
 /* ---------- i18n ---------- */
@@ -2582,6 +2600,8 @@ function applyTheme(name) {
     Object.keys(th).forEach((k) => root.style.setProperty(k, th[k]));
     root.setAttribute('data-theme', key);
     if (root.dataset) root.dataset.theme = key;
+    const tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.setAttribute('content', th['--bg']);
   } catch (e) {}
   try { localStorage.setItem('sb_theme', key); } catch (e) {}
   try {

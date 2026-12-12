@@ -1,6 +1,6 @@
 /* ShopBook service worker — network-first for HTML so updates reach phones immediately.
    Static assets (icon, manifest) are cache-first. Bump CACHE on every deploy. */
-const CACHE = 'shopbook-v9';
+const CACHE = 'shopbook-v10';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 const STATIC = ['/icon.svg', '/manifest.webmanifest'];
 
